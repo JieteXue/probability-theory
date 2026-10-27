@@ -29,7 +29,7 @@
 \begin{proofbox}
     Let $(A_i)_{i\in I}\in \mathcal{A}^I$. $\forall j\in J$, $(A_i)_{i\in I}\in \mathcal{A}_j^I$, so $\bigcup_{i\in I} A_i\in \mathcal{A}_j$ and hence
     $$ \bigcup_{i\in I} A_i\in \bigcap_{j\in J}\mathcal{A}_j=\mathcal{A}.$$
-    $A\in \mathcal{A}$, so $\forall j\in J$, $A\in \mathcal{A}_j$, so $\Omega\setminus A\in A_j$ and hence
+    $A\in \mathcal{A}$, so $\forall j\in J$, $A\in \mathcal{A}_j$, so $\Omega\setminus A\in \mathcal{A}_j$ and hence
     $$ \Omega\setminus A\in \bigcap_{j\in J} \mathcal{A}_j =\mathcal{A}.$$
 \end{proofbox}
 
@@ -83,10 +83,13 @@
     \end{enumerate}
 \end{theorembox}
 \begin{proofbox}
-    Let $C_n = A_n \setminus A_{n-1}$, $B_0, B_1, \cdots, B_n$ are pairwise disjoint and $B_0 = A_0$.
-    $$A_n = \bigcup_{k = 0}^{n} C_{k}, \, \PP(A_n) = \sum_{k = 0}^{n} \PP(C_k).$$
+    Set $C_1=A_1$ and $C_n=A_n\setminus A_{n-1}$ for $n\geq2$.
+    The $C_n$ are pairwise disjoint, and
+    $$A_n = \bigcup_{k = 1}^{n} C_{k}, \, \PP(A_n) = \sum_{k = 1}^{n} \PP(C_k).$$
     So,
-    $$\lim_{n \rightarrow +\infty} \PP(A_n) = \lim_{n \rightarrow +\infty} \sum_{k = 0}^{n} \PP(C_k) = \PP(\bigcup_{n \in \NN} C_n) = \PP(\bigcup_{n \in \NN} A_n).$$
+    $$\lim_{n \rightarrow +\infty} \PP(A_n) = \lim_{n \rightarrow +\infty} \sum_{k = 1}^{n} \PP(C_k) = \PP(\bigcup_{n \in \NN} C_n) = \PP(\bigcup_{n \in \NN} A_n).$$
+    The decreasing case follows by applying this result to $B_n^c$
+    and taking complements.
 \end{proofbox}
 
 \begin{remarkbox}
@@ -108,7 +111,7 @@
     We say that $A$ and $B$ are \textbf{independent} if
     $$\PP(A \cap B) = \PP(A) \PP(B).$$
     
-    We say that $A_1, \cdots, A_n, \cdots$ are independent if for any $k_1, \cdots, k_m$, we have
+    We say that $A_1, \cdots, A_n, \cdots$ are independent if for any distinct indices $k_1, \cdots, k_m$, we have
     $$\PP\left(\bigcap_{j = 1}^{m} A_{k_j}\right) = \prod_{j = 1}^{m} \PP(A_{k_j}).$$
 \end{definitionbox}
 

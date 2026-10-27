@@ -15,8 +15,9 @@
         F : & \RR & \longrightarrow & [0,1] \\
         & x & \longmapsto & \PP(X \leq x).
     \end{array}$$
-    If $F$ is differentiable, then its derivative $f = F'$ is called the
-    \emph{density function} of $X$.
+    If there is a nonnegative integrable function $f$ such that
+    $$F(x)=\int_{-\infty}^{x}f(t)\,\dd t,$$
+    then $f$ is called a \emph{density function} of $X$.
 \end{definitionbox}
 \begin{remarkbox}
     Note that $F$ is right-continuous.
@@ -42,6 +43,7 @@
 \end{remarkbox}
 
 \begin{propositionbox}[memoryless property of geometric distribution]
+    If $X\sim\Geo(p)$ with $0<p<1$ and $m,n\geq0$ are integers, then
     $$\PP(X > m + n \mid X > m) = \PP(X > n).$$
 \end{propositionbox}
 \begin{proofbox}
@@ -59,18 +61,19 @@
     \end{enumerate}
 \end{definitionbox}
 \begin{remarkbox}
-    For $X \sim \Expo(\lambda)$, $\PP(X > t) = e^{-\lambda t}$.
-    It has the memoryless property: $\PP(X > s + t \mid X > s) = \PP(X > t)$.
+    For $X \sim \Expo(\lambda)$ and $s,t\geq0$,
+    $\PP(X > t) = e^{-\lambda t}$. It has the memoryless property:
+    $\PP(X > s + t \mid X > s) = \PP(X > t)$.
 \end{remarkbox}
 
 \section{Independence of Random Variables}
 
 \begin{definitionbox}
-    $X$ and $Y$ are \emph{independent} if for any sets $A,B \subset \RR$, we have
+    $X$ and $Y$ are \emph{independent} if for any Borel sets $A,B \subset \RR$, we have
     $$\PP(X \in A, Y \in B) = \PP(X \in A) \PP(Y \in B).$$
     We denote this as $X \perp Y$.
 
-    We say that $X_1,\ldots, X_n$ are independent if for any sets $A_1,\ldots, A_n \subset \RR$, we have
+    We say that $X_1,\ldots, X_n$ are independent if for any Borel sets $A_1,\ldots, A_n \subset \RR$, we have
     $$\PP(X_1 \in A_1, \ldots, X_n \in A_n) = \PP(X_1 \in A_1) \cdots \PP(X_n \in A_n).$$
 \end{definitionbox}
 

@@ -3,17 +3,19 @@
 \section{Expectation and Variance}
 
 \begin{definitionbox}
-    Let $X$ be a random variable.
+    Let $X$ be an integrable random variable.
     The \emph{expectation} of $X$ is
-    $$\EE(X) = \int_{\RR} xf(x)\, dx.$$
+    $$\EE(X) = \int_{\Omega} X\,\dd\PP.$$
+    If $X$ has density $f$, this equals $\int_{\RR} xf(x)\,\dd x$.
     The \emph{variance} of $X$ is
-    $$\Var(X) = \EE(X - \EE(X))^2 = \EE(X^2) - (\EE(X))^2.$$
+    $$\Var(X) = \EE\left[(X - \EE(X))^2\right].$$
+    When $\EE(X^2)<\infty$, this equals $\EE(X^2)-(\EE(X))^2$.
 \end{definitionbox}
 
 \section{Covariance and Random Vectors}
 
 \begin{definitionbox}[Covariance]
-    Let $X$ and $Y$ be two random variables. The \emph{covariance} of $X$ and $Y$ is
+    Let $X$ and $Y$ be square-integrable random variables. The \emph{covariance} of $X$ and $Y$ is
     $$\Cov(X,Y) = \EE\left((X - \EE(X))(Y - \EE(Y))\right) = \EE(XY) - \EE(X)\EE(Y).$$
 
     Let $X_1, \ldots, X_n$ be random variables. The \emph{covariance matrix} of $(X_1, \ldots, X_n)$ is
@@ -26,7 +28,7 @@
 \end{definitionbox}
 
 \begin{propositionbox}
-    Let $X_1, \ldots, X_n$ be random variables. Then the covariance matrix $\Sigma$ is symmetric and positive semi-definite.
+    Let $X_1, \ldots, X_n$ be square-integrable random variables. Then the covariance matrix $\Sigma$ is symmetric and positive semi-definite.
 \end{propositionbox}
 \begin{proofbox}
     Since $\Cov(X_i, X_j) = \Cov(X_j, X_i)$, we only need to show that the covariance matrix is positive semi-definite.
@@ -40,10 +42,11 @@
 \end{proofbox}
 
 \begin{propositionbox}
-    If $X \perp Y$, then
+    If $X$ and $Y$ are square-integrable and $X \perp Y$, then
     $$\Var(X + Y) = \Var(X) + \Var(Y).$$
 \end{propositionbox}
 \begin{proofbox}
+    Write $\mu_1=\EE(X)$ and $\mu_2=\EE(Y)$.
     $$\begin{aligned}
         \Var(X + Y) &= \EE\left((X - \mu_1) + (Y - \mu_2)\right)^2 \\
         & = \EE(X - \mu_1)^2 + \EE(Y - \mu_2)^2 + 2\EE[(X - \mu_1)(Y - \mu_2)] \\
@@ -56,14 +59,18 @@
 
 \begin{definitionbox}[Multivariate normal distribution]
     Let $X_1, \ldots, X_n$ be random variables. The vector
-    $(X_1, \ldots, X_n)$ is said to have a \emph{multivariate normal
-    distribution} if its probability density function is given by
+    $(X_1, \ldots, X_n)$ has a \emph{multivariate normal distribution}
+    if every linear combination of its components is normally distributed
+    (including constant random variables). When its covariance matrix
+    $\Sigma$ is positive definite, its density is
     $$f(x_1, \ldots, x_n) = \frac{1}{(2\pi)^{n/2}|\det \Sigma|^{1/2}} \exp\left(-\frac{1}{2}(x - \mu)^T \Sigma^{-1} (x - \mu)\right),$$
-    where $\mu = (\mu_1, \ldots, \mu_n)^T$ is the mean vector and $\Sigma$ is the covariance matrix.
+    where $\mu = (\mu_1, \ldots, \mu_n)^T$ is the mean vector.
+    A singular covariance matrix gives a degenerate normal distribution,
+    which need not have a density on $\RR^n$.
 
     We denote this as $(X_1, \ldots, X_n) \sim \mathcal{N}(\mu, \Sigma)$.
 
-    In particular, if $X_1, \ldots, X_n$ are pairwise independent, then
+    In the positive-definite case, if $X_1, \ldots, X_n$ are pairwise independent, then
     $\Sigma$ is diagonal and the density function simplifies to
     $$f(x_1, \ldots, x_n) = \prod_{i=1}^{n} \frac{1}{\sqrt{2\pi}\sigma_i} \exp\left(-\frac{(x_i - \mu_i)^2}{2\sigma_i^2}\right),$$
     where $\sigma_i^2 = \Var(X_i)$.
@@ -95,7 +102,7 @@
 \begin{remarkbox}
     By Jensen's inequality, if $J: \RR \rightarrow \RR$ is convex, then
     $$J(\EE(X)) \leq \EE(J(X)).$$
-    In particular, if $p \ge 1$, then
+    In particular, if $p \ge 1$ and $X\geq0$, then
     $$\EE(X^p) \geq \left(\EE(X)\right)^p.$$
 \end{remarkbox}
 
@@ -175,7 +182,7 @@
     $$\PP(|X| > \delta) \le \frac{\EE(|X|^p)}{\delta^p}.$$
 \end{propositionbox}
 \begin{proofbox}
-    $$\EE(|X|^p) = \int |X|^p \dd \PP \ge \int_{|x| > \delta} |X|^p \dd \PP \ge \delta^p \cdot \PP(|X| > \delta).$$
+    $$\EE(|X|^p) = \int |X|^p \dd \PP \ge \int_{\{|X| > \delta\}} |X|^p \dd \PP \ge \delta^p \cdot \PP(|X| > \delta).$$
 \end{proofbox}
 \begin{remarkbox}
     The case $p=1$ is \emph{Markov's inequality}: for any
@@ -195,14 +202,15 @@
 \end{remarkbox}
 
 \begin{propositionbox}
-    $$\EE(|x|^q \cdot \mathbbm{1}_{\{|x|>\delta\}}) \le \frac{\EE(|x|^p)}{\delta^{p-q}},$$
+    For a random variable $X$,
+    $$\EE(|X|^q \cdot \mathbbm{1}_{\{|X|>\delta\}}) \le \frac{\EE(|X|^p)}{\delta^{p-q}},$$
     for any $p > q \ge 0$ and $\delta > 0$.
 \end{propositionbox}
 \begin{proofbox}
     $$\begin{aligned}
-        \EE(|x|^q \cdot \mathbbm{1}_{\{|x|>\delta\}}) &= \int |x|^q \cdot \mathbbm{1}_{\{|x|>\delta\}} \dd \PP \\
-        &\le \int |x|^q \cdot \frac{|x|^{p-q}}{\delta^{p-q}} \cdot \mathbbm{1}_{\{|x|>\delta\}} \dd \PP \\
-        &= \frac{1}{\delta^{p-q}} \int |x|^p \cdot \mathbbm{1}_{\{|x|>\delta\}} \dd \PP \\
-        &\le \frac{\EE(|x|^p)}{\delta^{p-q}}.
+        \EE(|X|^q \cdot \mathbbm{1}_{\{|X|>\delta\}}) &= \int |X|^q \cdot \mathbbm{1}_{\{|X|>\delta\}} \dd \PP \\
+        &\le \int |X|^q \cdot \frac{|X|^{p-q}}{\delta^{p-q}} \cdot \mathbbm{1}_{\{|X|>\delta\}} \dd \PP \\
+        &= \frac{1}{\delta^{p-q}} \int |X|^p \cdot \mathbbm{1}_{\{|X|>\delta\}} \dd \PP \\
+        &\le \frac{\EE(|X|^p)}{\delta^{p-q}}.
     \end{aligned}$$
 \end{proofbox}

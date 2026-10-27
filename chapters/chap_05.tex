@@ -1,0 +1,52 @@
+\chapter{Characteristic Functions}
+
+\section{Characteristic Functions and Moment Generating Functions}
+
+\begin{definitionbox}
+    Let $(\Omega, \mathcal{F}, \mu)$ be a measure space, and let
+    $X : \Omega \longrightarrow \RR$ be a random variable.
+    The \emph{characteristic function} of $X$ is the function
+    $$\begin{array}{rrcl}
+        \phi_X : & \RR & \longrightarrow & \CC \\
+        & t & \longmapsto & \EE\left(e^{itX}\right) = \displaystyle \int_{\RR} e^{itx} f(x)\, dx,
+    \end{array}$$
+    where $f$ is the probability density function of $X$.
+
+    The \emph{moment generating function} of $X$ is the function
+    $$\begin{array}{rrcl}
+        M_X : & \RR & \longrightarrow & \RR \\
+        & t & \longmapsto & \EE\left(e^{tX}\right) = \displaystyle \int_{\RR} e^{tx} f(x)\, dx.
+    \end{array}$$
+\end{definitionbox}
+
+Let $X_1, \cdots,X_n, \cdots$ be idd. such that $\EE(X_i) = a$.
+$$\begin{aligned}
+    & \PP\left(\frac{S_n}{n} - a > \delta\right) = \PP \left(t S_n > n t (a + \delta)\right) \\
+    = & \PP \left(e^{t S_n} > e^{n t (a + \delta)}\right) \le \frac{\EE(\exp(t S_n))}{\exp(n t (a + \delta))} = \frac{\left(\EE(\exp(tX))\right)^n}{\exp(nt(a+ \delta))}.
+\end{aligned}$$
+
+Thus,
+$$\frac{1}{n} \log \left[ \PP \left(\frac{S_n}{n} > a + \delta\right)\right] \le - \sup_{t > 0} \left(t (a + \delta) - \log(M(t))\right).$$
+
+Let
+$$I(x) \coloneq \sup_{t \in \RR} \left(t x - \log(M(t))\right).$$
+We have
+\begin{itemize}
+    \item $I \ge 0$;
+    \item $I(a) = 0$ ($\log(M(t)) \ge \log(\exp(\EE(t X))) = t a$.);
+    \item $I$ is convex;
+    \item if $x > a$, $t^* >0$, if $x < a$, $t^* < 0$.
+\end{itemize}
+
+\begin{propositionbox}
+    If $x > a$, then
+    $$\liminf_{n \to +\infty} \frac{1}{n} \PP\left(\frac{S_n}{n} > x\right)\ge - I(x).$$
+    Combined with upper bound, we have
+    $$\PP\left(\frac{S_n}{n} > x\right) \approx \exp(-n I(x)).$$
+\end{propositionbox}
+
+Let $t^* \in \RR$ such that $t^* y - \log(M(t^*)) = I(y)$, then $t^*$ satisfies $\frac{M'(t^*)}{M(t^*)} = y$.
+Define
+$$q(z) \coloneq \frac{e^{t^* z}}{M(t^*)} p(z).$$
+
+$$\int z q(z) \dd z = \frac{1}{M(t^*)} \int z \cdot e^{t^*z} p(z) \dd z = \frac{1}{M(t^*)} \EE(X \cdot e^{t^* X}) = y.$$

@@ -193,3 +193,16 @@
         \PP(|X-\EE(X)|>\delta)\leq\frac{\Var(X)}{\delta^2}.
     \end{equation}
 \end{remarkbox}
+
+\begin{propositionbox}
+    $$\EE(|x|^q \cdot \mathbbm{1}_{\{|x|>\delta\}}) \le \frac{\EE(|x|^p)}{\delta^{p-q}},$$
+    for any $p > q \ge 0$ and $\delta > 0$.
+\end{propositionbox}
+\begin{proofbox}
+    $$\begin{aligned}
+        \EE(|x|^q \cdot \mathbbm{1}_{\{|x|>\delta\}}) &= \int |x|^q \cdot \mathbbm{1}_{\{|x|>\delta\}} \dd \PP \\
+        &\le \int |x|^q \cdot \frac{|x|^{p-q}}{\delta^{p-q}} \cdot \mathbbm{1}_{\{|x|>\delta\}} \dd \PP \\
+        &= \frac{1}{\delta^{p-q}} \int |x|^p \cdot \mathbbm{1}_{\{|x|>\delta\}} \dd \PP \\
+        &\le \frac{\EE(|x|^p)}{\delta^{p-q}}.
+    \end{aligned}$$
+\end{proofbox}

@@ -60,3 +60,132 @@ If $t^*$ is an interior maximizer in the definition of $I(y)$,
 then differentiating $ty-\log M(t)$ at $t=t^*$ shows that this
 mean is $y$. Existence of such a maximizer is an additional
 condition and is not guaranteed for every $y$.
+
+\section{Convergence of Expectations}
+
+\begin{theorembox}[Monotone convergence]
+    If $0\leq X_n\uparrow X$ almost surely, then
+    $\EE(X_n)\uparrow\EE(X)$, allowing infinite expectations.
+\end{theorembox}
+
+\begin{theorembox}[Fatou's lemma]
+    For nonnegative random variables $X_n$,
+    $$\EE\left(\liminf_{n\to\infty}X_n\right)
+    \leq\liminf_{n\to\infty}\EE(X_n).$$
+\end{theorembox}
+\begin{proofbox}
+    Set $Y_n=\inf_{k\geq n}X_k$. Then $Y_n\uparrow\liminf X_n$
+    and $\EE(Y_n)\leq\inf_{k\geq n}\EE(X_k)$. Monotone convergence
+    yields the result.
+\end{proofbox}
+
+\begin{corollarybox}[Reverse Fatou lemma]
+    If $X_n\leq Y$ almost surely for every $n$, where $\EE|Y|<\infty$, then
+    $$\EE\left(\limsup_{n\to\infty}X_n\right)
+    \geq\limsup_{n\to\infty}\EE(X_n).$$
+    The expectations may equal $-\infty$.
+\end{corollarybox}
+\begin{proofbox}
+    Apply Fatou's lemma to $Y-X_n\geq0$. Since $Y$ is integrable,
+    $$\EE(Y)-\EE(\limsup X_n)
+    \leq\liminf_{n\to\infty}\bigl(\EE(Y)-\EE(X_n)\bigr)
+    =\EE(Y)-\limsup_{n\to\infty}\EE(X_n).$$
+\end{proofbox}
+
+The dominated convergence theorem (Theorem~\ref{thm:dominated-convergence})
+also gives convergence in $L^1$: if $X_n\to X$ almost surely and
+$|X_n|\leq Y$ for an integrable $Y$, then $|X|\leq Y$ almost surely.
+Applying the theorem to $|X_n-X|\leq2Y$ gives
+$$\EE|X_n-X|\longrightarrow0.$$
+In particular, the hypothesis holds if $\EE(\sup_n|X_n|)<\infty$.
+
+\section{Properties of Characteristic Functions}
+
+\begin{definitionbox}
+    A function $\phi:\RR\to\mathbb{C}$ is \emph{positive definite} if,
+    for every $n\geq1$, $t_1,\ldots,t_n\in\RR$ and
+    $\xi_1,\ldots,\xi_n\in\mathbb{C}$,
+    $$\sum_{k,l=1}^{n}\phi(t_k-t_l)\xi_k\overline{\xi_l}\geq0.$$
+\end{definitionbox}
+
+\begin{propositionbox}
+    The characteristic function $\phi(t)=\EE(e^{itX})$ is positive
+    definite and uniformly continuous on $\RR$.
+\end{propositionbox}
+\begin{proofbox}
+    For arbitrary $t_k$ and $\xi_k$ as above,
+    $$\sum_{k,l=1}^{n}\phi(t_k-t_l)\xi_k\overline{\xi_l}
+    =\EE\left|\sum_{k=1}^{n}\xi_ke^{it_kX}\right|^2\geq0.$$
+    Moreover, with $h=t-s$,
+    $$|\phi(t)-\phi(s)|
+    \leq\EE|e^{ihX}-1|
+    \leq M|h|+2\PP(|X|>M).$$
+    For any $\varepsilon>0$, first choose $M$ so that the second term
+    is less than $\varepsilon/2$, then choose $|h|$ sufficiently small.
+    This bound is independent of $s$, proving uniform continuity.
+\end{proofbox}
+
+\begin{propositionbox}
+    If $n\geq1$ and $\EE|X|^n<\infty$, then $\phi$ has $n$
+    continuous derivatives and, for $0\leq k\leq n$,
+    $$\phi^{(k)}(t)=\EE\left((iX)^ke^{itX}\right),\qquad
+    \EE(X^k)=i^{-k}\phi^{(k)}(0).$$
+\end{propositionbox}
+\begin{proofbox}
+    All moments of order at most $n$ are finite. Repeated differentiation
+    under the expectation is justified by dominated convergence: the
+    difference quotient at step $k$ is bounded by $|X|^k$.
+    Continuity of each derivative follows from dominated convergence.
+\end{proofbox}
+
+\begin{theorembox}[Uniqueness and inversion]
+    A characteristic function uniquely determines its probability
+    distribution. If, in addition, $\phi$ is integrable on $\RR$, then
+    the distribution has a continuous density
+    $$f(x)=\frac{1}{2\pi}\int_{\RR}\phi(t)e^{-itx}\,\dd t.$$
+\end{theorembox}
+\begin{proofbox}
+    Let $Z$ be standard normal and independent of $X$. Fourier inversion
+    for the Gaussian density and Fubini's theorem give the density of
+    $X+\varepsilon Z$ as
+    $$f_\varepsilon(x)=\frac{1}{2\pi}\int_{\RR}
+    e^{-itx}\phi(t)e^{-\varepsilon^2t^2/2}\,\dd t.$$
+    Thus equal characteristic functions give equal laws for
+    $X+\varepsilon Z$; letting $\varepsilon\downarrow0$ gives equal
+    expectations for all bounded continuous test functions, and hence
+    equal laws. If $\phi$ is integrable, dominated convergence gives
+    $f_\varepsilon(x)\to f(x)$ as displayed, and $f$ is continuous.
+    For every continuous compactly supported $g$, dominated convergence
+    on its support gives
+    $$\int_{\RR}g(x)f(x)\,\dd x
+    =\lim_{\varepsilon\downarrow0}\EE(g(X+\varepsilon Z))
+    =\EE(g(X)).$$
+    Such test functions determine the law, so $f$ is its density.
+\end{proofbox}
+
+\section{Weak Convergence and Characteristic Functions}
+
+As in Chapter 4, $F_n\Rightarrow F$ means convergence at every
+continuity point of $F$. We use the following standard form of the
+portmanteau theorem and Levy's continuity theorem.
+
+\begin{theorembox}[Portmanteau and continuity theorems]
+    Let $F_n$ and $F$ be distribution functions with characteristic
+    functions $\phi_n$ and $\phi$, respectively. The following are
+    equivalent:
+    \begin{itemize}
+        \item $F_n\Rightarrow F$;
+        \item $\EE(\rho(X_n))\to\EE(\rho(X))$ for every bounded
+        continuous $\rho:\RR\to\RR$, where $X_n\sim F_n$ and $X\sim F$;
+        \item $\phi_n(t)\to\phi(t)$ for every $t\in\RR$.
+    \end{itemize}
+    More generally, if $\phi_n(t)\to\phi(t)$ for every $t$ and the
+    limit $\phi$ is continuous at $0$, then $\phi$ is the characteristic
+    function of a distribution $F$ and $F_n\Rightarrow F$.
+\end{theorembox}
+
+The first equivalence is the bounded-continuous-function form of the
+portmanteau theorem. It implies convergence of characteristic functions
+by applying it to $\cos(tx)$ and $\sin(tx)$. The converse and the final
+assertion are Levy's continuity theorem; continuity at zero is essential
+for the existence of a limiting probability distribution.

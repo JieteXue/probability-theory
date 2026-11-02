@@ -1,5 +1,24 @@
 # Additivity of Gamma Distributions via Characteristic Functions
 
+## Definition
+
+A random variable \(X\) has a gamma distribution with shape \(\alpha>0\)
+and rate \(\lambda>0\), written \(X\sim\operatorname{Gamma}(\alpha,\lambda)\),
+if its density is
+\[
+f_X(x)=
+\begin{cases}
+\dfrac{\lambda^\alpha}{\Gamma(\alpha)}x^{\alpha-1}e^{-\lambda x},
+& x>0,\\
+0, & x\le 0,
+\end{cases}
+\qquad
+\Gamma(\alpha)=\int_0^\infty u^{\alpha-1}e^{-u}\,du.
+\]
+The corresponding scale parameter is \(\theta=1/\lambda\).
+
+## Additivity
+
 Let \(X_1,\ldots,X_n\) be independent random variables with
 \[
 X_k\sim\operatorname{Gamma}(\alpha_k,\lambda),

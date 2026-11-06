@@ -36,6 +36,37 @@
     =\mathbbm{1}_{\liminf_{n\to\infty}A_n}.$$
 \end{remarkbox}
 
+\begin{remarkbox}
+    In general, $\liminf X_n$ and $\limsup X_n$ are random quantities,
+    not necessarily constants. To say, for example, that
+    $\liminf X_n=c$ almost surely means
+    $$\PP\left(\liminf_{n\to\infty}X_n=c\right)=1.$$
+    This permits exceptions on a set of probability zero. A problem may
+    instead ask for a pointwise limit or for the distribution of the
+    limit random variable.
+\end{remarkbox}
+
+\begin{examplebox}
+    Suppose $X_1,X_2,\ldots$ are independent and uniformly distributed
+    on $(0,1)$. Then
+    $$\liminf_{n\to\infty}X_n=0,\qquad
+    \limsup_{n\to\infty}X_n=1\quad\text{almost surely}.$$
+    Indeed, for every integer $m\geq2$, the independent events
+    $\{X_n<1/m\}$ have probabilities summing to infinity. By the
+    Borel--Cantelli lemma, they occur infinitely often almost surely.
+    The same holds for $\{X_n>1-1/m\}$. Taking the intersection over
+    $m$, and using $0<X_n<1$ for all $n$ almost surely, proves the
+    displayed equalities. In particular, $(X_n)$ does not converge
+    almost surely.
+
+    The marginal distributions alone do not determine these limits.
+    For example, if $U$ is uniform on $(0,1)$ and $X_n=U$ for every
+    $n$, then each $X_n$ has the same distribution as above, but
+    $$\liminf_{n\to\infty}X_n
+    =\limsup_{n\to\infty}X_n=U.$$
+    Thus the dependence between the variables matters.
+\end{examplebox}
+
 \begin{definitionbox}
     Let $X$ be a random variable.
     The \emph{distribution function} of $X$ is the function:

@@ -8,6 +8,34 @@
     Namely, for any open set $A \subset \RR$, $X^{-1}(A) \in \mathcal{F}$.
 \end{definitionbox}
 
+\begin{definitionbox}[Limits superior and inferior of random variables]
+    Let $(X_n)_{n\geq1}$ be real-valued random variables on the same
+    probability space. Their limit superior and limit inferior are defined
+    pointwise: for every $\omega\in\Omega$,
+    $$\begin{aligned}
+        \left(\limsup_{n\to\infty}X_n\right)(\omega)
+        &=\inf_{n\geq1}\sup_{k\geq n}X_k(\omega),\\
+        \left(\liminf_{n\to\infty}X_n\right)(\omega)
+        &=\sup_{n\geq1}\inf_{k\geq n}X_k(\omega).
+    \end{aligned}$$
+    These are extended-real-valued measurable functions and may take the
+    values $-\infty$ or $+\infty$. The tail suprema decrease to the
+    limit superior, while the tail infima increase to the limit inferior.
+    For each $\omega$, the limit inferior is at most the limit superior;
+    they are equal exactly when $X_n(\omega)$ converges in the extended
+    real line, in which case their common value is the limit.
+\end{definitionbox}
+
+\begin{remarkbox}
+    Measurability follows because countable suprema and infima of measurable
+    functions are measurable. For events $A_n$, the definitions agree
+    with the event limits in Chapter 1 through their indicator functions:
+    $$\limsup_{n\to\infty}\mathbbm{1}_{A_n}
+    =\mathbbm{1}_{\limsup_{n\to\infty}A_n},\qquad
+    \liminf_{n\to\infty}\mathbbm{1}_{A_n}
+    =\mathbbm{1}_{\liminf_{n\to\infty}A_n}.$$
+\end{remarkbox}
+
 \begin{definitionbox}
     Let $X$ be a random variable.
     The \emph{distribution function} of $X$ is the function:

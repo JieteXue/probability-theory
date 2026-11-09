@@ -22,6 +22,14 @@ All compilation artifacts are written to `build/`. The global VS Code
 LaTeX Workshop configuration also uses a project-local `build/` directory
 when the `latexmk` recipe is selected.
 
+## Formatting
+
+The workspace enables format on save for LaTeX files in VS Code with the
+LaTeX Workshop extension and `tex-fmt`. Install `tex-fmt` separately, for
+example with `brew install tex-fmt` on macOS. The formatter uses four-space
+indentation and preserves existing line wrapping. It does not add spaces
+around mathematical operators or relations; add those manually where useful.
+
 ## Directory Structure
 
 ```text

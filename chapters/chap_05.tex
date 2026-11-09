@@ -252,3 +252,95 @@ $x$, and set $p^{(n)}(x,y)=\PP_x(X_n=y)$ for $n\geq0$.
     Thus recurrence of $y$ implies recurrence of $x$ by the return
     criterion. Interchanging $x$ and $y$ proves the claim.
 \end{proofbox}
+
+\begin{examplebox}[Simple random walk]
+    Let $S_0 = 0$ and $S_n = Y_1 + \cdots + Y_n$ on $\ZZ^d$, where
+    the independent increments are uniformly distributed over
+    $\{\pm e_1,\ldots,\pm e_d\}$. The walk is irreducible and can
+    return to $0$ only at even times.
+
+    For $d = 1$, Stirling's formula gives
+    $$\PP(S_{2n} = 0) = 2^{-2n}\binom{2n}{n}
+    \sim \frac{1}{\sqrt{\pi n}}.$$
+    For $d = 2$, counting steps in opposite directions and applying
+    Vandermonde's identity gives
+    $$\PP(S_{2n} = 0)
+    = 4^{-2n}\sum_{k=0}^{n}
+    \frac{(2n)!}{k!^2(n-k)!^2}
+    = 4^{-2n}\binom{2n}{n}^2
+    \sim \frac{1}{\pi n}.$$
+    Both return-probability series diverge, so the walk is recurrent.
+
+    For $d = 3$, writing $k_1+k_2+k_3=n$ and using multinomial
+    coefficients yields
+    $$\PP(S_{2n} = 0)
+    = 2^{-2n}\binom{2n}{n}3^{-2n}
+    \sum_{k_1+k_2+k_3=n}\binom{n}{k_1,k_2,k_3}^{\!2}.$$
+    The sum of these multinomial coefficients is $3^n$, and their
+    maximum is at most $C3^n/n$ for $n\geq1$, by Stirling's formula.
+    Hence $\PP(S_{2n} = 0)\leq C'n^{-3/2}$. The return-probability
+    series converges, so the walk is transient.
+\end{examplebox}
+
+\section{Branching Processes}
+
+\begin{definitionbox}[Galton--Watson process]
+    Start with one individual, $Z_0 = 1$. For $n\geq1$, let
+    $\xi_n^{(j)}$ be the number of children of the $j$th individual
+    in generation $n-1$. Assume that all $\xi_n^{(j)}$ are independent
+    and identically distributed, with
+    $p_k = \PP(\xi_n^{(j)}=k)$ for $k\geq0$. The population size in
+    generation $n$ is
+    $$Z_n = \sum_{j=1}^{Z_{n-1}}\xi_n^{(j)},$$
+    where an empty sum is zero. Thus $0$ is an absorbing state.
+    The offspring probability generating function is
+    $$G(s) = \EE(s^{\xi_1^{(1)}})
+    = \sum_{k=0}^{\infty}p_k s^k,\qquad 0\leq s\leq1,$$
+    with $0^0=1$.
+\end{definitionbox}
+
+\begin{theorembox}[Extinction probability]
+    Let $q_n = \PP(Z_n=0)$ and let
+    $q = \PP(\text{the population eventually becomes extinct})$.
+    Then $q_0=0$ and
+    $$q_{n+1}=G(q_n),\qquad q_n=G^{\circ n}(0),\qquad q_n\uparrow q.$$
+    The extinction probability $q$ is the smallest solution of
+    $G(s)=s$ in $[0,1]$.
+\end{theorembox}
+\begin{proofbox}
+    The events $\{Z_n=0\}$ increase because $0$ is absorbing, and
+    their union is the event of eventual extinction. Conditioning on
+    the first generation, whose descendants form independent copies
+    of the process, gives
+    $$q_{n+1}=\sum_{k=0}^{\infty}p_k q_n^k=G(q_n).$$
+    The generating function is continuous and nondecreasing on
+    $[0,1]$, so $q=G(q)$. If $s\in[0,1]$ is any fixed point of $G$,
+    induction gives $q_n=G^{\circ n}(0)\leq G^{\circ n}(s)=s$.
+    Taking the limit proves that $q$ is the smallest fixed point.
+\end{proofbox}
+
+\begin{propositionbox}[Mean offspring and extinction]
+    Suppose the mean offspring number $m=\sum_{k\geq0}kp_k$ is finite.
+    If $p_1=1$, then $Z_n=1$ for every $n$ and $q=0$. Otherwise,
+    $$q=1 \quad\text{if }m\leq1,\qquad
+    q<1 \quad\text{if }m>1.$$
+\end{propositionbox}
+\begin{proofbox}
+    If $p_1\ne1$, either $p_0=1$ or some $p_k>0$ for $k\geq2$.
+    In the former case $q=1$. In the latter, $G$ is strictly convex
+    on $[0,1]$, $G(1)=1$, and its left derivative at $1$ is $m$.
+    If $m\leq1$, strict convexity gives $G(s)>s$ for $0\leq s<1$,
+    so $1$ is the only fixed point. If $m>1$, then $G(s)<s$ for
+    $s<1$ sufficiently close to $1$; since $G(0)\geq0$, continuity
+    gives a fixed point in $[0,1)$, and hence $q<1$.
+\end{proofbox}
+
+\begin{examplebox}
+    Suppose an individual has no children with probability $a$ and
+    two children with probability $1-a$, where $0<a<1$. Then
+    $G(s)=a+(1-a)s^2$ and $m=2(1-a)$. The smallest fixed point is
+    $$q=\begin{cases}
+        1, & a\geq \frac12,\\[2pt]
+        \dfrac{a}{1-a}, & a<\frac12.
+    \end{cases}$$
+\end{examplebox}

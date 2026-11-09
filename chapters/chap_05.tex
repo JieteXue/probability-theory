@@ -5,9 +5,9 @@
 
 \begin{definitionbox}
     Let $X$ be a real-valued random variable on a probability space.
-    Its \emph{characteristic function} is
+    Its \emph{characteristic function} (CF) is
     $$\phi_X(t)=\EE\left(e^{itX}\right),\qquad t\in\RR.$$
-    Its \emph{moment generating function} is the extended-real-valued function
+    Its \emph{moment generating function} (MGF) is the extended-real-valued function
     $$M_X(t)=\EE\left(e^{tX}\right)\in(0,\infty],\qquad t\in\RR.$$
     In particular, $M_X(0)=1$; the moment generating function need not
     be finite away from zero. If $X$ has density $f$, then
@@ -189,3 +189,66 @@ portmanteau theorem. It implies convergence of characteristic functions
 by applying it to $\cos(tx)$ and $\sin(tx)$. The converse and the final
 assertion are Levy's continuity theorem; continuity at zero is essential
 for the existence of a limiting probability distribution.
+
+\section{Markov Chains and Recurrence}
+
+\begin{definitionbox}
+    A Markov chain $(X_n)_{n\geq0}$ on a countable state space $S$
+    satisfies the Markov property: for every history of positive probability,
+    $$\PP(X_{n+1}=y\mid X_0=x_0,\ldots,X_n=x_n)
+    =\PP(X_{n+1}=y\mid X_n=x_n).$$
+    It is \emph{time homogeneous} if these conditional probabilities do
+    not depend on $n$. Its transition probabilities $p(x,y)$ satisfy
+    $$p(x,y)\geq0,\qquad \sum_{y\in S}p(x,y)=1.$$
+    The transition probabilities together with the initial distribution
+    determine the law of the chain.
+\end{definitionbox}
+
+Throughout this section the chain is time homogeneous. Write $\PP_x$
+and $\EE_x$ for probability and expectation when the chain starts at
+$x$, and set $p^{(n)}(x,y)=\PP_x(X_n=y)$ for $n\geq0$.
+
+\begin{definitionbox}
+    For $x\in S$, let $T_x^+=\inf\{n\geq1:X_n=x\}$, with
+    $\inf\varnothing=\infty$, and let $f_x=\PP_x(T_x^+<\infty)$.
+    The state $x$ is \emph{recurrent} if $f_x=1$ and
+    \emph{transient} if $f_x<1$.
+
+    The chain is \emph{irreducible} if, for every $x,y\in S$, there
+    exists $n\geq0$ such that $p^{(n)}(x,y)>0$.
+\end{definitionbox}
+
+\begin{propositionbox}[Return criterion]
+    Let $V_x=\sum_{n\geq1}\mathbbm{1}_{\{X_n=x\}}$ be the number of
+    returns to $x$. Then
+    $$\EE_x V_x=\sum_{n\geq1}p^{(n)}(x,x)
+    =\sum_{k\geq1}f_x^k.$$
+    Consequently, $x$ is recurrent if and only if
+    $\sum_{n\geq0}p^{(n)}(x,x)=\infty$; otherwise $x$ is transient.
+    Starting from $x$, a recurrent state is visited infinitely often
+    almost surely, while a transient state is visited only finitely
+    often almost surely.
+\end{propositionbox}
+\begin{proofbox}
+    By the Markov property at successive return times,
+    $\PP_x(V_x\geq k)=f_x^k$ for $k\geq1$. Monotone convergence
+    applied to the two expressions for $V_x$ gives the two sums.
+    The geometric series diverges exactly when $f_x=1$.
+    Moreover, $\PP_x(V_x=\infty)=\lim_{k\to\infty}f_x^k$,
+    which gives the final assertion.
+\end{proofbox}
+
+\begin{propositionbox}
+    Recurrence and transience are class properties: if $x$ and $y$
+    communicate, then they have the same type. In particular, every
+    state of an irreducible chain has the same type.
+\end{propositionbox}
+\begin{proofbox}
+    If $x$ and $y$ communicate, choose $m,n\geq0$ such that
+    $p^{(m)}(x,y)p^{(n)}(y,x)>0$. The Markov property gives, for
+    every $k\geq0$,
+    $$p^{(m+k+n)}(x,x)\geq
+    p^{(m)}(x,y)p^{(k)}(y,y)p^{(n)}(y,x).$$
+    Thus recurrence of $y$ implies recurrence of $x$ by the return
+    criterion. Interchanging $x$ and $y$ proves the claim.
+\end{proofbox}

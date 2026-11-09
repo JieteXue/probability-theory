@@ -1,6 +1,7 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{mathematics}[2026/09/28 Mathematics document class]
 
+\PassOptionsToClass{openany}{book}
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{book}}
 \ProcessOptions\relax
 \LoadClass{book}
@@ -45,8 +46,8 @@
 \numberwithin{equation}{section}
 
 % Keep section headings with the beginning of their content.
-\AddToHook{cmd/section/before}{\Needspace{0.72\textheight}}
-\AddToHook{cmd/subsection/before}{\Needspace{0.45\textheight}}
+\AddToHook{cmd/section/before}{\Needspace{7\baselineskip}}
+\AddToHook{cmd/subsection/before}{\Needspace{5\baselineskip}}
 
 % Custom colors.
 \definecolor{primaryTeal}{RGB}{40,137,124}

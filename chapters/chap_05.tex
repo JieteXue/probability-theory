@@ -209,8 +209,15 @@ and $\EE_x$ for probability and expectation when the chain starts at
 $x$, and set $p^{(n)}(x,y)=\PP_x(X_n=y)$ for $n\geq0$.
 
 \begin{definitionbox}
-    For $x\in S$, let $T_x^+=\inf\{n\geq1:X_n=x\}$, with
-    $\inf\varnothing=\infty$, and let $f_x=\PP_x(T_x^+<\infty)$.
+    For $x \in S$, define the first return time pointwise by
+    $$T_x^+(\omega) = \inf\{n \geq 1:X_n(\omega) = x\},
+    \qquad \inf\varnothing = \infty.$$
+    Thus $T_x^+$ takes values in $\{1,2,\ldots\}\cup\{\infty\}$.
+    For the natural filtration $\mathcal F_n=\sigma(X_0,\ldots,X_n)$,
+    $$\{T_x^+\leq n\} = \bigcup_{k=1}^{n}\{X_k=x\}
+    \in\mathcal F_n,$$
+    where $\{X_k=x\}=\{\omega:X_k(\omega)=x\}$. Hence $T_x^+$ is
+    a stopping time. Let $f_x = \PP_x(T_x^+<\infty)$.
     The state $x$ is \emph{recurrent} if $f_x=1$ and
     \emph{transient} if $f_x<1$.
 

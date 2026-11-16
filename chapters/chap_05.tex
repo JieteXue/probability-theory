@@ -6,119 +6,120 @@
 \begin{definitionbox}
     Let $X$ be a real-valued random variable on a probability space.
     Its \emph{characteristic function} (CF) is
-    $$\phi_X(t)=\EE\left(e^{itX}\right),\qquad t\in\RR.$$
+    $$\phi_X(t) = \EE\left(e^{itX}\right),\qquad t \in \RR.$$
     Its \emph{moment generating function} (MGF) is the extended-real-valued function
-    $$M_X(t)=\EE\left(e^{tX}\right)\in(0,\infty],\qquad t\in\RR.$$
-    In particular, $M_X(0)=1$; the moment generating function need not
+    $$M_X(t) = \EE\left(e^{tX}\right) \in (0,\infty],\qquad t \in \RR.$$
+    In particular, $M_X(0) = 1$; the moment generating function need not
     be finite away from zero. If $X$ has density $f$, then
-    $$\phi_X(t)=\int_{\RR}e^{itx}f(x)\,\dd x,\qquad
-    M_X(t)=\int_{\RR}e^{tx}f(x)\,\dd x.$$
+    $$\phi_X(t) = \int_{\RR}e^{itx}f(x)\,\dd x,\qquad
+    M_X(t) = \int_{\RR}e^{tx}f(x)\,\dd x.$$
 \end{definitionbox}
 
 \section{Exponential Bounds}
 
 Let $X_1,X_2,\ldots$ be independent and identically distributed
 integrable random variables with mean $a$, and set
-$S_n=\sum_{i=1}^{n}X_i$ and $M(t)=\EE(e^{tX_1})$.
-For $x>a$ and $t>0$ with $M(t)<\infty$, Markov's inequality gives
-$$\begin{aligned}
-    \PP\left(\frac{S_n}{n}>x\right)
-    &=\PP\left(e^{tS_n}>e^{ntx}\right)\\
+$S_n = \sum_{i = 1}^{n}X_i$ and $M(t) = \EE(e^{tX_1})$.
+For $x > a$ and $t > 0$ with $M(t) < \infty$, Markov's inequality gives
+$$
+\begin{aligned}
+    \PP\left(\frac{S_n}{n} > x\right)
+    & = \PP\left(e^{tS_n} > e^{ntx}\right)\\
     &\leq e^{-ntx}\EE(e^{tS_n})
-    =\exp\left(-n\left[tx-\log M(t)\right]\right).
+    = \exp\left(-n\left[tx - \log M(t)\right]\right).
 \end{aligned}$$
-Consequently, with $\log 0=-\infty$,
-$$\frac{1}{n}\log\PP\left(\frac{S_n}{n}>x\right)
-\leq-\sup_{t\geq0}\left(tx-\log M(t)\right),$$
-where a term with $M(t)=\infty$ is interpreted as $-\infty$.
+Consequently, with $\log 0 = -\infty$,
+$$\frac{1}{n}\log\PP\left(\frac{S_n}{n} > x\right)
+\leq -\sup_{t \geq 0}\left(tx - \log M(t)\right),$$
+where a term with $M(t) = \infty$ is interpreted as $-\infty$.
 
 Define the extended-real-valued function
-$$I(x)=\sup_{t\in\RR}\left(tx-\log M(t)\right).$$
-Since $M(0)=1$, $I\geq0$. Jensen's inequality gives
-$\log M(t)\geq ta$, including when $M(t)=\infty$; hence $I(a)=0$.
+$$I(x) = \sup_{t \in \RR}\left(tx - \log M(t)\right).$$
+Since $M(0) = 1$, $I \geq 0$. Jensen's inequality gives
+$\log M(t) \geq ta$, including when $M(t) = \infty$; hence $I(a) = 0$.
 As a supremum of affine functions, $I$ is convex.
-For $x>a$, the terms with $t\leq0$ are at most zero, so
-$$I(x)=\sup_{t\geq0}\left(tx-\log M(t)\right).$$
+For $x > a$, the terms with $t \leq 0$ are at most zero, so
+$$I(x) = \sup_{t \geq 0}\left(tx - \log M(t)\right).$$
 Thus the upper bound above can be written as
-$$\PP\left(\frac{S_n}{n}>x\right)\leq e^{-nI(x)}.$$
+$$\PP\left(\frac{S_n}{n} > x\right) \leq e^{-nI(x)}.$$
 
 A matching logarithmic lower bound requires additional hypotheses.
 In particular, strict and non-strict inequalities can behave differently:
-if $X_1$ is Bernoulli with parameter $p\in(0,1)$, then
-$I(1)=-\log p$ but $\PP(S_n/n>1)=0$. A formula for the
+if $X_1$ is Bernoulli with parameter $p \in (0,1)$, then
+$I(1) = -\log p$ but $\PP(S_n/n > 1) = 0$. A formula for the
 lower bound must therefore account for the event and the support of $X_1$.
 
 \section{Exponential Tilting}
 
 Suppose $X_1$ has density $p$ and $M$ is finite on an open interval
 containing $t^*$. The tilted density
-$$q(z)=\frac{e^{t^*z}}{M(t^*)}p(z)$$
+$$q(z) = \frac{e^{t^*z}}{M(t^*)}p(z)$$
 integrates to one and has mean
 $$\int_{\RR}zq(z)\,\dd z
-=\frac{M'(t^*)}{M(t^*)}.$$
+= \frac{M'(t^*)}{M(t^*)}.$$
 If $t^*$ is an interior maximizer in the definition of $I(y)$,
-then differentiating $ty-\log M(t)$ at $t=t^*$ shows that this
+then differentiating $ty - \log M(t)$ at $t = t^*$ shows that this
 mean is $y$. Existence of such a maximizer is an additional
 condition and is not guaranteed for every $y$.
 
 \section{Convergence of Expectations}
 
 \begin{theorembox}[Monotone convergence]
-    If $0\leq X_n\uparrow X$ almost surely, then
+    If $0 \leq X_n\uparrow X$ almost surely, then
     $\EE(X_n)\uparrow\EE(X)$, allowing infinite expectations.
 \end{theorembox}
 
 \begin{theorembox}[Fatou's lemma]
     For nonnegative random variables $X_n$,
-    $$\EE\left(\liminf_{n\to\infty}X_n\right)
-    \leq\liminf_{n\to\infty}\EE(X_n).$$
+    $$\EE\left(\liminf_{n \to \infty}X_n\right)
+    \leq \liminf_{n \to \infty}\EE(X_n).$$
 \end{theorembox}
 \begin{proofbox}
-    Set $Y_n=\inf_{k\geq n}X_k$. Then $Y_n\uparrow\liminf X_n$
-    and $\EE(Y_n)\leq\inf_{k\geq n}\EE(X_k)$. Monotone convergence
+    Set $Y_n = \inf_{k \geq n}X_k$. Then $Y_n\uparrow\liminf X_n$
+    and $\EE(Y_n) \leq \inf_{k \geq n}\EE(X_k)$. Monotone convergence
     yields the result.
 \end{proofbox}
 
 \begin{corollarybox}[Reverse Fatou lemma]
-    If $X_n\leq Y$ almost surely for every $n$, where $\EE|Y|<\infty$, then
-    $$\EE\left(\limsup_{n\to\infty}X_n\right)
-    \geq\limsup_{n\to\infty}\EE(X_n).$$
+    If $X_n \leq Y$ almost surely for every $n$, where $\EE|Y|<\infty$, then
+    $$\EE\left(\limsup_{n \to \infty}X_n\right)
+    \geq \limsup_{n \to \infty}\EE(X_n).$$
     The expectations may equal $-\infty$.
 \end{corollarybox}
 \begin{proofbox}
-    Apply Fatou's lemma to $Y-X_n\geq0$. Since $Y$ is integrable,
-    $$\EE(Y)-\EE(\limsup X_n)
-    \leq\liminf_{n\to\infty}\bigl(\EE(Y)-\EE(X_n)\bigr)
-    =\EE(Y)-\limsup_{n\to\infty}\EE(X_n).$$
+    Apply Fatou's lemma to $Y - X_n \geq 0$. Since $Y$ is integrable,
+    $$\EE(Y) - \EE(\limsup X_n)
+    \leq \liminf_{n \to \infty}\bigl(\EE(Y) - \EE(X_n)\bigr)
+    = \EE(Y) - \limsup_{n \to \infty}\EE(X_n).$$
 \end{proofbox}
 
 The dominated convergence theorem (Theorem~\ref{thm:dominated-convergence})
-also gives convergence in $L^1$: if $X_n\to X$ almost surely and
+also gives convergence in $L^1$: if $X_n \to X$ almost surely and
 $|X_n|\leq Y$ for an integrable $Y$, then $|X|\leq Y$ almost surely.
-Applying the theorem to $|X_n-X|\leq2Y$ gives
-$$\EE|X_n-X|\longrightarrow0.$$
-In particular, the hypothesis holds if $\EE(\sup_n|X_n|)<\infty$.
+Applying the theorem to $|X_n - X|\leq2Y$ gives
+$$\EE|X_n - X|\longrightarrow0.$$
+In particular, the hypothesis holds if $\EE(\sup_n|X_n|) < \infty$.
 
 \section{Properties of Characteristic Functions}
 
 \begin{definitionbox}
     A function $\phi:\RR\to\mathbb{C}$ is \emph{positive definite} if,
-    for every $n\geq1$, $t_1,\ldots,t_n\in\RR$ and
-    $\xi_1,\ldots,\xi_n\in\mathbb{C}$,
-    $$\sum_{k,l=1}^{n}\phi(t_k-t_l)\xi_k\overline{\xi_l}\geq0.$$
+    for every $n \geq 1$, $t_1,\ldots,t_n \in \RR$ and
+    $\xi_1,\ldots,\xi_n \in \mathbb{C}$,
+    $$\sum_{k,l = 1}^{n}\phi(t_k - t_l)\xi_k\overline{\xi_l} \geq 0.$$
 \end{definitionbox}
 
 \begin{propositionbox}
-    The characteristic function $\phi(t)=\EE(e^{itX})$ is positive
+    The characteristic function $\phi(t) = \EE(e^{itX})$ is positive
     definite and uniformly continuous on $\RR$.
 \end{propositionbox}
 \begin{proofbox}
     For arbitrary $t_k$ and $\xi_k$ as above,
-    $$\sum_{k,l=1}^{n}\phi(t_k-t_l)\xi_k\overline{\xi_l}
-    =\EE\left|\sum_{k=1}^{n}\xi_ke^{it_kX}\right|^2\geq0.$$
-    Moreover, with $h=t-s$,
-    $$|\phi(t)-\phi(s)|
-    \leq\EE|e^{ihX}-1|
+    $$\sum_{k,l = 1}^{n}\phi(t_k - t_l)\xi_k\overline{\xi_l}
+    = \EE\left|\sum_{k = 1}^{n}\xi_ke^{it_kX}\right|^2 \geq 0.$$
+    Moreover, with $h = t - s$,
+    $$|\phi(t) - \phi(s)|
+    \leq\EE|e^{ihX} - 1|
     \leq M|h|+2\PP(|X|>M).$$
     For any $\varepsilon>0$, first choose $M$ so that the second term
     is less than $\varepsilon/2$, then choose $|h|$ sufficiently small.
@@ -126,10 +127,10 @@ In particular, the hypothesis holds if $\EE(\sup_n|X_n|)<\infty$.
 \end{proofbox}
 
 \begin{propositionbox}
-    If $n\geq1$ and $\EE|X|^n<\infty$, then $\phi$ has $n$
-    continuous derivatives and, for $0\leq k\leq n$,
-    $$\phi^{(k)}(t)=\EE\left((iX)^ke^{itX}\right),\qquad
-    \EE(X^k)=i^{-k}\phi^{(k)}(0).$$
+    If $n \geq 1$ and $\EE|X|^n < \infty$, then $\phi$ has $n$
+    continuous derivatives and, for $0 \leq k \leq n$,
+    $$\phi^{(k)}(t) = \EE\left((iX)^ke^{itX}\right),\qquad
+    \EE(X^k) = i^{-k}\phi^{(k)}(0).$$
 \end{propositionbox}
 \begin{proofbox}
     All moments of order at most $n$ are finite. Repeated differentiation
@@ -142,24 +143,24 @@ In particular, the hypothesis holds if $\EE(\sup_n|X_n|)<\infty$.
     A characteristic function uniquely determines its probability
     distribution. If, in addition, $\phi$ is integrable on $\RR$, then
     the distribution has a continuous density
-    $$f(x)=\frac{1}{2\pi}\int_{\RR}\phi(t)e^{-itx}\,\dd t.$$
+    $$f(x) = \frac{1}{2\pi}\int_{\RR}\phi(t)e^{-itx}\,\dd t.$$
 \end{theorembox}
 \begin{proofbox}
     Let $Z$ be standard normal and independent of $X$. Fourier inversion
     for the Gaussian density and Fubini's theorem give the density of
-    $X+\varepsilon Z$ as
-    $$f_\varepsilon(x)=\frac{1}{2\pi}\int_{\RR}
+    $X + \varepsilon Z$ as
+    $$f_\varepsilon(x) = \frac{1}{2\pi}\int_{\RR}
     e^{-itx}\phi(t)e^{-\varepsilon^2t^2/2}\,\dd t.$$
     Thus equal characteristic functions give equal laws for
-    $X+\varepsilon Z$; letting $\varepsilon\downarrow0$ gives equal
+    $X + \varepsilon Z$; letting $\varepsilon\downarrow0$ gives equal
     expectations for all bounded continuous test functions, and hence
     equal laws. If $\phi$ is integrable, dominated convergence gives
-    $f_\varepsilon(x)\to f(x)$ as displayed, and $f$ is continuous.
+    $f_\varepsilon(x) \to f(x)$ as displayed, and $f$ is continuous.
     For every continuous compactly supported $g$, dominated convergence
     on its support gives
     $$\int_{\RR}g(x)f(x)\,\dd x
-    =\lim_{\varepsilon\downarrow0}\EE(g(X+\varepsilon Z))
-    =\EE(g(X)).$$
+    = \lim_{\varepsilon\downarrow0}\EE(g(X + \varepsilon Z))
+    = \EE(g(X)).$$
     Such test functions determine the law, so $f$ is its density.
 \end{proofbox}
 
@@ -175,11 +176,11 @@ portmanteau theorem and Levy's continuity theorem.
     equivalent:
     \begin{itemize}
         \item $F_n\Rightarrow F$;
-        \item $\EE(\rho(X_n))\to\EE(\rho(X))$ for every bounded
-        continuous $\rho:\RR\to\RR$, where $X_n\sim F_n$ and $X\sim F$;
-        \item $\phi_n(t)\to\phi(t)$ for every $t\in\RR$.
+        \item $\EE(\rho(X_n)) \to \EE(\rho(X))$ for every bounded
+            continuous $\rho:\RR\to\RR$, where $X_n \sim F_n$ and $X \sim F$;
+        \item $\phi_n(t) \to \phi(t)$ for every $t \in \RR$.
     \end{itemize}
-    More generally, if $\phi_n(t)\to\phi(t)$ for every $t$ and the
+    More generally, if $\phi_n(t) \to \phi(t)$ for every $t$ and the
     limit $\phi$ is continuous at $0$, then $\phi$ is the characteristic
     function of a distribution $F$ and $F_n\Rightarrow F$.
 \end{theorembox}
@@ -193,20 +194,20 @@ for the existence of a limiting probability distribution.
 \section{Markov Chains and Recurrence}
 
 \begin{definitionbox}
-    A Markov chain $(X_n)_{n\geq0}$ on a countable state space $S$
+    A Markov chain $(X_n)_{n \geq 0}$ on a countable state space $S$
     satisfies the Markov property: for every history of positive probability,
-    $$\PP(X_{n+1}=y\mid X_0=x_0,\ldots,X_n=x_n)
-    =\PP(X_{n+1}=y\mid X_n=x_n).$$
+    $$\PP(X_{n + 1} = y\mid X_0 = x_0,\ldots,X_n = x_n)
+    = \PP(X_{n + 1} = y\mid X_n = x_n).$$
     It is \emph{time homogeneous} if these conditional probabilities do
     not depend on $n$. Its transition probabilities $p(x,y)$ satisfy
-    $$p(x,y)\geq0,\qquad \sum_{y\in S}p(x,y)=1.$$
+    $$p(x,y) \geq 0,\qquad \sum_{y \in S}p(x,y) = 1.$$
     The transition probabilities together with the initial distribution
     determine the law of the chain.
 \end{definitionbox}
 
 Throughout this section the chain is time homogeneous. Write $\PP_x$
 and $\EE_x$ for probability and expectation when the chain starts at
-$x$, and set $p^{(n)}(x,y)=\PP_x(X_n=y)$ for $n\geq0$.
+$x$, and set $p^{(n)}(x,y) = \PP_x(X_n = y)$ for $n \geq 0$.
 
 \begin{definitionbox}
     For $x \in S$, define the first return time pointwise by
@@ -218,30 +219,30 @@ $x$, and set $p^{(n)}(x,y)=\PP_x(X_n=y)$ for $n\geq0$.
     \in\mathcal F_n,$$
     where $\{X_k=x\}=\{\omega:X_k(\omega)=x\}$. Hence $T_x^+$ is
     a stopping time. Let $f_x = \PP_x(T_x^+<\infty)$.
-    The state $x$ is \emph{recurrent} if $f_x=1$ and
-    \emph{transient} if $f_x<1$.
+    The state $x$ is \emph{recurrent} if $f_x = 1$ and
+    \emph{transient} if $f_x < 1$.
 
-    The chain is \emph{irreducible} if, for every $x,y\in S$, there
-    exists $n\geq0$ such that $p^{(n)}(x,y)>0$.
+    The chain is \emph{irreducible} if, for every $x,y \in S$, there
+    exists $n \geq 0$ such that $p^{(n)}(x,y) > 0$.
 \end{definitionbox}
 
 \begin{propositionbox}[Return criterion]
-    Let $V_x=\sum_{n\geq1}\mathbbm{1}_{\{X_n=x\}}$ be the number of
+    Let $V_x = \sum_{n \geq 1}\mathbbm{1}_{\{X_n = x\}}$ be the number of
     returns to $x$. Then
-    $$\EE_x V_x=\sum_{n\geq1}p^{(n)}(x,x)
-    =\sum_{k\geq1}f_x^k.$$
+    $$\EE_x V_x = \sum_{n \geq 1}p^{(n)}(x,x)
+    = \sum_{k \geq 1}f_x^k.$$
     Consequently, $x$ is recurrent if and only if
-    $\sum_{n\geq0}p^{(n)}(x,x)=\infty$; otherwise $x$ is transient.
+    $\sum_{n \geq 0}p^{(n)}(x,x) = \infty$; otherwise $x$ is transient.
     Starting from $x$, a recurrent state is visited infinitely often
     almost surely, while a transient state is visited only finitely
     often almost surely.
 \end{propositionbox}
 \begin{proofbox}
     By the Markov property at successive return times,
-    $\PP_x(V_x\geq k)=f_x^k$ for $k\geq1$. Monotone convergence
+    $\PP_x(V_x \geq k) = f_x^k$ for $k \geq 1$. Monotone convergence
     applied to the two expressions for $V_x$ gives the two sums.
-    The geometric series diverges exactly when $f_x=1$.
-    Moreover, $\PP_x(V_x=\infty)=\lim_{k\to\infty}f_x^k$,
+    The geometric series diverges exactly when $f_x = 1$.
+    Moreover, $\displaystyle \PP_x(V_x = \infty) = \lim_{k \to \infty}f_x^k$,
     which gives the final assertion.
 \end{proofbox}
 
@@ -251,10 +252,10 @@ $x$, and set $p^{(n)}(x,y)=\PP_x(X_n=y)$ for $n\geq0$.
     state of an irreducible chain has the same type.
 \end{propositionbox}
 \begin{proofbox}
-    If $x$ and $y$ communicate, choose $m,n\geq0$ such that
-    $p^{(m)}(x,y)p^{(n)}(y,x)>0$. The Markov property gives, for
-    every $k\geq0$,
-    $$p^{(m+k+n)}(x,x)\geq
+    If $x$ and $y$ communicate, choose $m,n \geq 0$ such that
+    $p^{(m)}(x,y)p^{(n)}(y,x) > 0$. The Markov property gives, for
+    every $k \geq 0$,
+    $$p^{(m + k + n)}(x,x)\geq
     p^{(m)}(x,y)p^{(k)}(y,y)p^{(n)}(y,x).$$
     Thus recurrence of $y$ implies recurrence of $x$ by the return
     criterion. Interchanging $x$ and $y$ proves the claim.
@@ -354,6 +355,19 @@ $x$, and set $p^{(n)}(x,y)=\PP_x(X_n=y)$ for $n\geq0$.
 
 \section{Martingales}
 
+\begin{definitionbox}[Martingale]
+    On a probability space $(\Omega,\mathcal F,\PP)$, a
+    \emph{filtration} $(\mathcal F_t)_{t\in T}$ is an increasing
+    family of sub-$\sigma$-algebras of $\mathcal F$, indexed by an
+    ordered set $T$. A real-valued process $(M_t)_{t\in T}$ is
+    \emph{adapted} if $M_t$ is $\mathcal F_t$-measurable for every $t$.
+    It is a \emph{martingale} with respect to this filtration if it is
+    adapted, $\EE|M_t|<\infty$ for every $t$, and
+    $$\EE(M_t\mid\mathcal F_s)=M_s\quad\text{almost surely},\qquad s\leq t.$$
+    Its expectation is constant by the tower property. For a process
+    $X$, its natural filtration is $\mathcal F_t^X=\sigma(X_s:s\leq t)$.
+\end{definitionbox}
+
 \begin{definitionbox}[Previsible process]
     Let $(\mathcal F_t)$ be a filtration. In discrete time, a process
     $(H_n)_{n\geq 0}$ is \emph{previsible} (or \emph{predictable}) if
@@ -365,3 +379,107 @@ $x$, and set $p^{(n)}(x,y)=\PP_x(X_n=y)$ for $n\geq0$.
     $[0,\infty)\times\Omega$ generated by all left-continuous adapted
     processes.
 \end{definitionbox}
+
+\begin{remarkbox}
+    In a betting interpretation, $H_n$ is the stake chosen using the
+    information available before the $n$-th outcome.
+\end{remarkbox}
+
+\begin{propositionbox}[Martingale transform]
+    Let $(M_n)_{n\geq0}$ be a martingale and $(H_n)_{n\geq0}$
+    previsible with respect to the same filtration. If each
+    $H_n(M_n-M_{n-1})$ is integrable, then
+    $$Z_0=0,\qquad Z_n=\sum_{k=1}^{n}H_k(M_k-M_{k-1})$$
+    is a martingale. In particular, the integrability condition holds
+    when each $H_n$ is bounded.
+\end{propositionbox}
+\begin{proofbox}
+    The process $Z$ is adapted and integrable. By the conditional
+    expectation pull-out property,
+    $$\EE(Z_n\mid\mathcal F_{n-1})
+    =Z_{n-1}+H_n\EE(M_n-M_{n-1}\mid\mathcal F_{n-1})=Z_{n-1}.$$
+    The tower property extends this equality to earlier times.
+\end{proofbox}
+
+\begin{definitionbox}[Stopping time]
+    A random variable $\tau:\Omega\to\{0,1,2,\ldots\}\cup\{\infty\}$
+    is a \emph{stopping time} for $(\mathcal F_n)$ if
+    $\{\tau\leq n\}\in\mathcal F_n$ for every $n\geq0$.
+    Equivalently, $\{\tau=n\}\in\mathcal F_n$ for every $n$.
+    In particular, $\{\tau\geq n\}=\{\tau\leq n-1\}^{c}$
+    belongs to $\mathcal F_{n-1}$ for $n\geq1$.
+\end{definitionbox}
+
+\begin{examplebox}[Sums and products]
+    Let $\xi_1,\xi_2,\ldots$ be independent integrable random
+    variables, and use their natural filtration. If $\EE\xi_i=0$
+    for every $i$, then $S_n=\sum_{i=1}^n\xi_i$, with $S_0=0$,
+    is a martingale. If instead $\EE\xi_i=1$ for every $i$, then
+    $Z_n=\prod_{i=1}^n\xi_i$, with $Z_0=1$, is a martingale.
+    Both claims follow by conditioning on $\mathcal F_{n-1}$.
+\end{examplebox}
+
+\begin{examplebox}[A stopping-time warning]
+    Let $S_n=\sum_{i=1}^n\xi_i$, where the $\xi_i$ are independent
+    and take values $1$ and $-1$ with probability $1/2$ each.
+    For $\tau=\inf\{n\geq1:S_n=1\}$, recurrence of the simple
+    symmetric random walk gives $\tau<\infty$ almost surely. Yet
+    $\EE S_\tau=1\ne0=\EE S_0$. Thus almost-sure finiteness of a
+    stopping time alone does not preserve the expectation.
+\end{examplebox}
+
+\begin{theorembox}[Optional stopping: bounded increments]
+    Let $(M_n)$ be a martingale and $\tau$ a stopping time.
+    If $\EE\tau<\infty$ and $|M_n-M_{n-1}|\leq C$ almost surely
+    for every $n\geq1$, for some constant $C$, then $M_\tau$ is
+    integrable and $\EE M_\tau=\EE M_0$.
+\end{theorembox}
+\begin{proofbox}
+    Since $\tau<\infty$ almost surely,
+    $$M_\tau=M_0+\sum_{k\geq1}\mathbbm{1}_{\{\tau\geq k\}}
+    (M_k-M_{k-1})\quad\text{almost surely}.$$
+    The expected sum of the absolute values is at most
+    $C\sum_{k\geq1}\PP(\tau\geq k)=C\EE\tau<\infty$.
+    Thus expectation and summation may be interchanged. Each summand
+    has expectation zero because $\{\tau\geq k\}\in\mathcal F_{k-1}$
+    and $\EE(M_k-M_{k-1}\mid\mathcal F_{k-1})=0$.
+\end{proofbox}
+
+\begin{examplebox}[Waiting for a pattern]
+    Toss a coin independently with $\PP(\mathrm H)=p\in(0,1)$ and
+    $\PP(\mathrm T)=q=1-p$. Let $\tau$ be the first time the pattern
+    $\mathrm{HHTTHH}$ appears. At each time a new player pays one unit
+    and bets on the successive letters of the pattern, staking all
+    current wealth each time. A correct bet on H or T multiplies the
+    stake by $1/p$ or $1/q$, respectively; an incorrect bet loses it.
+    A player leaves after losing or completing the pattern.
+
+    Let $Z_n$ be the casino's net receipts, counting the wealth of
+    active players as owed to them. Each bet is fair, so $(Z_n)$ is a
+    martingale. At most six players participate in any round, and all
+    stakes are uniformly bounded, so its increments are bounded.
+    Independent blocks of six tosses each match the pattern with
+    probability $p^4q^2>0$; consequently $\EE\tau<\infty$.
+    At time $\tau$, the surviving players correspond to the matching
+    suffixes $\mathrm{H}$, $\mathrm{HH}$, and $\mathrm{HHTTHH}$. Hence
+    $$Z_\tau=\tau-\frac1p-\frac1{p^2}-\frac1{p^4q^2}.$$
+    Optional stopping gives
+    $$\EE\tau=\frac1{p^4q^2}+\frac1{p^2}+\frac1p.$$
+\end{examplebox}
+
+\begin{theorembox}[$L^2$ martingale convergence]
+    If $(M_n)_{n\geq0}$ is a martingale with
+    $\sup_n\EE(M_n^2)<\infty$, then $M_n$ converges in $L^2$
+    to some $M_\infty\in L^2$.
+\end{theorembox}
+\begin{proofbox}
+    Write $D_k=M_k-M_{k-1}$. For $j<k$, conditioning on
+    $\mathcal F_{k-1}$ gives $\EE(D_jD_k)=0$, and likewise
+    $\EE(M_0D_k)=0$. Thus
+    $$\EE(M_n^2)=\EE(M_0^2)+\sum_{k=1}^n\EE(D_k^2).$$
+    The series on the right converges by the $L^2$ bound. Therefore,
+    for $n>m$,
+    $$\EE|M_n-M_m|^2=\sum_{k=m+1}^n\EE(D_k^2)\longrightarrow0
+    \qquad\text{as }m,n\to\infty.$$
+    Completeness of $L^2$ yields the result.
+\end{proofbox}

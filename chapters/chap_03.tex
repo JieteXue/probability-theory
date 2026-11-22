@@ -12,6 +12,118 @@
     When $\EE(X^2)<\infty$, this equals $\EE(X^2)-(\EE(X))^2$.
 \end{definitionbox}
 
+\section{Conditional Expectation and Probability}
+
+Let $(\Omega,\mathcal F,\PP)$ be a probability space and let
+$\mathcal G\subseteq\mathcal F$ be a sub-$\sigma$-algebra. We interpret
+$\mathcal G$ as the information available when conditioning.
+
+\begin{theorembox}[Conditional expectation]
+    For every integrable random variable $X$, there is an integrable
+    $\mathcal G$-measurable random variable $Y$, unique up to almost sure
+    equality, such that
+    $$\int_B Y\,\dd\PP=\int_B X\,\dd\PP
+    \qquad\text{for every }B\in\mathcal G.$$
+    It is denoted by $\EE(X\mid\mathcal G)$.
+\end{theorembox}
+\begin{proofbox}
+    For $X\geq0$, the finite measure
+    $\nu(B)=\int_B X\,\dd\PP$ on $\mathcal G$ is absolutely continuous
+    with respect to $\PP|_{\mathcal G}$. The Radon--Nikodym theorem
+    gives the required derivative. For general $X$, apply this argument
+    to $X^+$ and $X^-$ and take their difference.
+    If $Y_1,Y_2$ both satisfy the defining properties, integration over
+    $\{Y_1>Y_2\}\in\mathcal G$ shows that this set has probability zero;
+    exchanging $Y_1$ and $Y_2$ proves uniqueness.
+\end{proofbox}
+
+\begin{definitionbox}[Conditional probability given a $\sigma$-algebra]
+    For $A\in\mathcal F$, define
+    $$\PP(A\mid\mathcal G)\coloneq
+    \EE(\mathbbm{1}_A\mid\mathcal G).$$
+    Thus it is a $\mathcal G$-measurable random variable, determined
+    almost surely, satisfying
+    $$\int_B\PP(A\mid\mathcal G)\,\dd\PP=\PP(A\cap B),
+    \qquad B\in\mathcal G.$$
+    In particular, it has a version taking values in $[0,1]$.
+\end{definitionbox}
+\begin{proofbox}
+    Apply the preceding theorem to $\mathbbm{1}_A$. The defining
+    integral identity implies $0\leq\PP(A\mid\mathcal G)\leq1$
+    almost surely: test on the $\mathcal G$-measurable sets where
+    the random variable is negative or greater than one. It can then
+    be clipped to $[0,1]$ on a null set.
+\end{proofbox}
+
+\begin{propositionbox}[Basic properties]
+    The following equalities and inequalities hold almost surely.
+    \begin{enumerate}[label=(\alph*)]
+        \item $\PP(\Omega\mid\mathcal G)=1$, and
+        $\EE[\PP(A\mid\mathcal G)]=\PP(A)$.
+        \item If $(A_n)$ are pairwise disjoint, then
+        $$\PP\left(\bigcup_{n\geq1}A_n\mid\mathcal G\right)
+        =\sum_{n\geq1}\PP(A_n\mid\mathcal G).$$
+        Consequently, $A\subseteq C$ implies
+        $\PP(A\mid\mathcal G)\leq\PP(C\mid\mathcal G)$.
+        \item If $A\in\mathcal G$, then
+        $\PP(A\mid\mathcal G)=\mathbbm{1}_A$. If $A$ is independent
+        of every event in $\mathcal G$, then
+        $\PP(A\mid\mathcal G)=\PP(A)$.
+        \item If $\mathcal H\subseteq\mathcal G$ is a sub-$\sigma$-algebra,
+        then
+        $$\EE\bigl[\PP(A\mid\mathcal G)\mid\mathcal H\bigr]
+        =\PP(A\mid\mathcal H).$$
+    \end{enumerate}
+\end{propositionbox}
+\begin{proofbox}
+    The first assertion follows by testing the constant $1$ and by
+    taking $B=\Omega$ in the defining identity.
+    For (b), choose nonnegative versions and apply monotone convergence:
+    for each $B\in\mathcal G$, the integral of their sum over $B$
+    equals $\sum_n\PP(A_n\cap B)
+    =\PP((\bigcup_n A_n)\cap B)$. The sum is finite almost surely,
+    since its expectation is at most one; uniqueness gives the result.
+    Monotonicity follows by writing $C=A\cup(C\setminus A)$.
+    In (c), the indicated random variables satisfy the defining identity.
+    For (d), the left side is $\mathcal H$-measurable, and its integral
+    over each $B\in\mathcal H$ equals $\PP(A\cap B)$.
+    Uniqueness again gives the claim.
+\end{proofbox}
+
+\begin{propositionbox}[Conditioning on a countable partition]
+    Let $(B_n)_{n\geq1}$ be a measurable partition of $\Omega$ and
+    $\mathcal G=\sigma(B_n:n\geq1)$. Then
+    $$\PP(A\mid\mathcal G)
+    =\sum_{\{n:\PP(B_n)>0\}}
+    \frac{\PP(A\cap B_n)}{\PP(B_n)}\mathbbm{1}_{B_n}
+    \qquad\text{a.s.}$$
+    In particular, conditioning on the trivial $\sigma$-algebra gives
+    $\PP(A\mid\{\varnothing,\Omega\})=\PP(A)$ almost surely.
+\end{propositionbox}
+\begin{proofbox}
+    The displayed function is $\mathcal G$-measurable. Every
+    $B\in\mathcal G$ is a union of partition elements, so its integral
+    over $B$ is $\PP(A\cap B)$; elements of probability zero contribute
+    nothing. The result follows from uniqueness.
+\end{proofbox}
+
+\begin{remarkbox}
+    If $\mathcal G=\sigma(X)$ for a real random variable $X$, write
+    $\PP(A\mid X)$ for $\PP(A\mid\sigma(X))$. By the Doob--Dynkin
+    lemma it has the form $g(X)$ for a Borel function
+    $g:\RR\to[0,1]$, determined only up to the law of $X$.
+    At an atom $x$ with $\PP(X=x)>0$,
+    $g(x)=\PP(A\cap\{X=x\})/\PP(X=x)$. When $\PP(X=x)=0$,
+    this ratio does not define a conditional probability, and the value
+    of $g$ at that point is not determined by the defining identity.
+
+    For a fixed $A$, the exceptional null set may depend on $A$.
+    Consequently, the individual versions need not simultaneously form
+    a probability measure in $A$ for each $\omega$. A regular conditional
+    probability is a jointly chosen version with that additional property;
+    its existence requires suitable assumptions.
+\end{remarkbox}
+
 \section{Covariance and Random Vectors}
 
 \begin{definitionbox}[Covariance]

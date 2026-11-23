@@ -250,3 +250,73 @@
     $$\frac{1}{\sqrt{n}}\sum_{i=1}^{n} (X_i - \mu) \longrightarrow \mathcal{N}(0, \sigma^2)$$
     in distribution as $n \to \infty$.
 \end{theorembox}
+
+\subsection{Lindeberg--Feller Central Limit Theorem}
+
+Let $(X_{n,k}:1\leq k\leq k_n)$ be a triangular array of random
+variables: for each $n$, the variables in row $n$ are independent.
+Variables in different rows need not be independent. Suppose that
+each $X_{n,k}$ has finite mean and variance, and write
+$$Y_{n,k}=X_{n,k}-\EE(X_{n,k}),\qquad
+s_n^2=\sum_{k=1}^{k_n}\EE(Y_{n,k}^2)>0.$$
+The Lindeberg condition requires that, for every $\varepsilon>0$,
+$$L_n(\varepsilon)\coloneq
+\frac{1}{s_n^2}\sum_{k=1}^{k_n}
+\EE\!\left[Y_{n,k}^2
+\mathbbm{1}_{\{|Y_{n,k}|>\varepsilon s_n\}}\right]
+\longrightarrow0.$$
+It says that the fraction of total variance contributed by terms
+whose magnitude exceeds any fixed multiple of $s_n$ tends to zero.
+
+\begin{theorembox}[Lindeberg--Feller]
+    Under the assumptions above, the Lindeberg condition implies
+    $$\frac{1}{s_n}\sum_{k=1}^{k_n}Y_{n,k}
+    \xrightarrow{d}\mathcal N(0,1).$$
+    Conversely, if the normalized sums converge in distribution to
+    $\mathcal N(0,1)$ and the Feller condition
+    $$\max_{1\leq k\leq k_n}
+    \frac{\Var(X_{n,k})}{s_n^2}\longrightarrow0$$
+    holds, then the Lindeberg condition holds.
+    Thus, under the Feller condition, Lindeberg's condition is
+    necessary and sufficient for this normal convergence.
+\end{theorembox}
+
+\begin{remarkbox}
+    Lindeberg's condition itself implies the Feller condition, since
+    for every $\varepsilon>0$,
+    $$\max_{k\leq k_n}\frac{\EE(Y_{n,k}^2)}{s_n^2}
+    \leq \varepsilon^2+L_n(\varepsilon).$$
+    Indeed, split each $Y_{n,k}^2$ according to whether
+    $|Y_{n,k}|\leq\varepsilon s_n$. The converse needs the Feller
+    assumption: a row consisting of one standard normal variable
+    already has a standard normal sum, but does not satisfy Lindeberg's
+    condition.
+\end{remarkbox}
+
+\begin{propositionbox}[Lyapunov condition]
+    If, for some $\delta>0$,
+    $$\frac{1}{s_n^{2+\delta}}
+    \sum_{k=1}^{k_n}\EE\!\left(|Y_{n,k}|^{2+\delta}\right)
+    \longrightarrow0,$$
+    then the Lindeberg condition holds and the normalized sums
+    converge in distribution to $\mathcal N(0,1)$.
+\end{propositionbox}
+\begin{proofbox}
+    On $\{|Y_{n,k}|>\varepsilon s_n\}$,
+    $Y_{n,k}^2\leq |Y_{n,k}|^{2+\delta}/
+    (\varepsilon s_n)^\delta$. Hence $L_n(\varepsilon)$ is bounded
+    above by $\varepsilon^{-\delta}$ times the Lyapunov expression.
+\end{proofbox}
+
+\begin{remarkbox}[Independent identically distributed case]
+    If $X_1,X_2,\ldots$ are i.i.d. with mean $\mu$ and variance
+    $0<\sigma^2<\infty$, take $X_{n,k}=X_k$ for $k\leq n$.
+    Then $s_n^2=n\sigma^2$ and
+    $$L_n(\varepsilon)=\frac{1}{\sigma^2}
+    \EE\!\left[(X_1-\mu)^2
+    \mathbbm{1}_{\{|X_1-\mu|>\varepsilon\sigma\sqrt n\}}\right]
+    \longrightarrow0$$
+    by dominated convergence. The theorem therefore recovers the
+    preceding i.i.d. central limit theorem when $\sigma^2>0$; the
+    case $\sigma^2=0$ is immediate.
+\end{remarkbox}

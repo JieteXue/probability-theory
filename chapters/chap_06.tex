@@ -1,0 +1,523 @@
+\chapter{Markov Chains and Branching Processes}
+
+\section{Markov Chains and Recurrence}\label{sec:markov-recurrence}
+
+\begin{definitionbox}
+    A Markov chain $(X_n)_{n \geq 0}$ on a countable state space $S$
+    satisfies the Markov property: for every history of positive probability,
+    $$\PP(X_{n + 1} = y\mid X_0 = x_0,\ldots,X_n = x_n)
+    = \PP(X_{n + 1} = y\mid X_n = x_n).$$
+    It is \emph{time homogeneous} if these conditional probabilities do
+    not depend on $n$. Its transition probabilities $p(x,y)$ satisfy
+    $$p(x,y) \geq 0,\qquad \sum_{y \in S}p(x,y) = 1.$$
+    The transition probabilities together with the initial distribution
+    determine the law of the chain.
+\end{definitionbox}
+
+Throughout this section the chain is time homogeneous. Write $\PP_x$
+and $\EE_x$ for probability and expectation when the chain starts at
+$x$, and set $p^{(n)}(x,y) = \PP_x(X_n = y)$ for $n \geq 0$.
+
+\begin{definitionbox}
+    For $x \in S$, define the first return time pointwise by
+    $$T_x^+(\omega) = \inf\{n \geq 1:X_n(\omega) = x\},
+    \qquad \inf\varnothing = \infty.$$
+    Thus $T_x^+$ takes values in $\{1,2,\ldots\}\cup\{\infty\}$.
+    For the natural filtration $\mathcal F_n=\sigma(X_0,\ldots,X_n)$,
+    $$\{T_x^+\leq n\} = \bigcup_{k=1}^{n}\{X_k=x\}
+    \in\mathcal F_n,$$
+    where $\{X_k=x\}=\{\omega:X_k(\omega)=x\}$. Hence $T_x^+$ is
+    a stopping time. Let $f_x = \PP_x(T_x^+<\infty)$.
+    The state $x$ is \emph{recurrent} if $f_x = 1$ and
+    \emph{transient} if $f_x < 1$.
+
+    The chain is \emph{irreducible} if, for every $x,y \in S$, there
+    exists $n \geq 0$ such that $p^{(n)}(x,y) > 0$.
+\end{definitionbox}
+
+\begin{propositionbox}[Return criterion]
+    Let $V_x = \sum_{n \geq 1}\mathbbm{1}_{\{X_n = x\}}$ be the number of
+    returns to $x$. Then
+    $$\EE_x V_x = \sum_{n \geq 1}p^{(n)}(x,x)
+    = \sum_{k \geq 1}f_x^k.$$
+    Consequently, $x$ is recurrent if and only if
+    $\sum_{n \geq 0}p^{(n)}(x,x) = \infty$; otherwise $x$ is transient.
+    Starting from $x$, a recurrent state is visited infinitely often
+    almost surely, while a transient state is visited only finitely
+    often almost surely.
+\end{propositionbox}
+\begin{proofbox}
+    By the Markov property at successive return times,
+    $\PP_x(V_x \geq k) = f_x^k$ for $k \geq 1$. Monotone convergence
+    applied to the two expressions for $V_x$ gives the two sums.
+    The geometric series diverges exactly when $f_x = 1$.
+    Moreover, $\displaystyle \PP_x(V_x = \infty) = \lim_{k \to \infty}f_x^k$,
+    which gives the final assertion.
+\end{proofbox}
+
+\begin{propositionbox}
+    Recurrence and transience are class properties: if $x$ and $y$
+    communicate, then they have the same type. In particular, every
+    state of an irreducible chain has the same type.
+\end{propositionbox}
+\begin{proofbox}
+    If $x$ and $y$ communicate, choose $m,n \geq 0$ such that
+    $p^{(m)}(x,y)p^{(n)}(y,x) > 0$. The Markov property gives, for
+    every $k \geq 0$,
+    $$p^{(m + k + n)}(x,x)\geq
+    p^{(m)}(x,y)p^{(k)}(y,y)p^{(n)}(y,x).$$
+    Thus recurrence of $y$ implies recurrence of $x$ by the return
+    criterion. Interchanging $x$ and $y$ proves the claim.
+\end{proofbox}
+
+\begin{definitionbox}[Positive and null recurrence]
+    A recurrent state $x$ is \emph{positive recurrent} if
+    $\EE_x(T_x^+)<\infty$, and \emph{null recurrent} otherwise. An
+    irreducible chain is positive (respectively, null) recurrent if all
+    of its states have that property.
+\end{definitionbox}
+
+\begin{remarkbox}
+    Positive recurrence is a class property. If $x$ and $y$ communicate
+    and $\EE_x(T_x^+)<\infty$, a regeneration argument at successive
+    visits to $x$ gives $\EE_y(T_y^+)<\infty$; exchanging $x$ and $y$
+    gives the converse. Hence the definition does not depend on the
+    choice of state in an irreducible chain.
+\end{remarkbox}
+
+\begin{examplebox}[Simple random walk]
+    Let $S_0 = 0$ and $S_n = Y_1 + \cdots + Y_n$ on $\ZZ^d$, where
+    the independent increments are uniformly distributed over
+    $\{\pm e_1,\ldots,\pm e_d\}$. The walk is irreducible and can
+    return to $0$ only at even times.
+
+    For $d = 1$, Stirling's formula gives
+    $$\PP(S_{2n} = 0) = 2^{-2n}\binom{2n}{n}
+    \sim \frac{1}{\sqrt{\pi n}}.$$
+    For $d = 2$, counting steps in opposite directions and applying
+    Vandermonde's identity gives
+    $$\PP(S_{2n} = 0)
+    = 4^{-2n}\sum_{k=0}^{n}
+    \frac{(2n)!}{k!^2(n-k)!^2}
+    = 4^{-2n}\binom{2n}{n}^2
+    \sim \frac{1}{\pi n}.$$
+    Both return-probability series diverge, so the walk is recurrent.
+
+    For $d = 3$, writing $k_1+k_2+k_3=n$ and using multinomial
+    coefficients yields
+    $$\PP(S_{2n} = 0)
+    = 2^{-2n}\binom{2n}{n}3^{-2n}
+    \sum_{k_1+k_2+k_3=n}\binom{n}{k_1,k_2,k_3}^{\!2}.$$
+    The sum of these multinomial coefficients is $3^n$, and their
+    maximum is at most $C3^n/n$ for $n\geq1$, by Stirling's formula.
+    Hence $\PP(S_{2n} = 0)\leq C'n^{-3/2}$. The return-probability
+    series converges, so the walk is transient.
+\end{examplebox}
+
+\section{Long-Time Asymptotics}
+
+Throughout this section the chain is time homogeneous, irreducible and
+recurrent. We study the limiting behaviour of $p^{(n)}(x,y)$ and of the
+occupation counts
+$$N_n(y)=\sum_{k=1}^{n}\mathbbm{1}_{\{X_k=y\}},\qquad n\geq1.$$
+The key object is a probability distribution which is preserved by the
+transition mechanism.
+
+\subsection{Invariant Measures}
+
+\begin{definitionbox}[Invariant measure and stationary distribution]
+    A nonnegative function $\nu$ on $S$, not identically zero, is an
+    \emph{invariant measure} if
+    $$\nu(z)=\sum_{y\in S}\nu(y)p(y,z),\qquad z\in S.$$
+    Equivalently, $\nu P=\nu$, where
+    $$(P^*\nu)(z)=\sum_{y\in S}\nu(y)p(y,z).$$
+    If in addition $\sum_{z\in S}\nu(z)=1$, then $\nu$ is a
+    \emph{stationary distribution} (or an invariant probability).
+\end{definitionbox}
+
+\begin{remarkbox}
+    If $X_0\sim\nu$ and $\nu$ is stationary, then $X_n\sim\nu$ for
+    every $n\geq0$. More generally, the law of $(X_{n+k})_{k\geq0}$
+    does not depend on $n$: stationarity is time invariance of the
+    whole process, not only of its one-dimensional marginals.
+\end{remarkbox}
+
+\begin{examplebox}
+    Consider the simple symmetric random walk on $\ZZ$. The counting
+    measure $\nu(x)=1$ is invariant because
+    $$(P^*\nu)(z)=\frac12\bigl(\nu(z-1)+\nu(z+1)\bigr)=1.$$
+    This measure is infinite. By Theorem~\ref{thm:invariant-measure-uniqueness}
+    below, an invariant probability exists exactly for positive
+    recurrent chains; hence the walk, which is recurrent, is null
+    recurrent.
+\end{examplebox}
+
+\begin{theorembox}[Existence and uniqueness]
+    \label{thm:invariant-measure-uniqueness}
+    For an irreducible recurrent chain there exists an invariant
+    measure $\mu$, it is unique up to multiplication by a positive
+    constant, and $\mu(x)>0$ for every $x\in S$. It can be normalized
+    to a probability measure if and only if the chain is positive
+    recurrent.
+\end{theorembox}
+
+The proof occupies the rest of this subsection. The construction uses
+the excursions away from a fixed reference state.
+
+\subsection{The Measure of an Excursion}
+
+Fix $a\in S$ and let $\tau_a=T_a^+$ be the first return time to $a$.
+For $z\in S$ define
+$$\mu^a(z)=\EE_a\left(\sum_{k=0}^{\tau_a-1}
+\mathbbm{1}_{\{X_k=z\}}\right).$$
+Thus $\mu^a(z)$ is the expected number of visits to $z$ during one
+excursion from $a$, including the visit at time $0$ and excluding the
+return at time $\tau_a$.
+
+\begin{propositionbox}
+    \label{prop:excursion-invariant}
+    The function $\mu^a$ is an invariant measure. Moreover,
+    $0<\mu^a(z)<\infty$ for every $z\in S$,
+    $\mu^a(a)=1$, and
+    $$\sum_{z\in S}\mu^a(z)=\EE_a(\tau_a).$$
+\end{propositionbox}
+\begin{proofbox}
+    For invariance, using Tonelli's theorem and the identity
+    $p(X_k,z)=\PP(X_{k+1}=z\mid\mathcal F_k)$,
+    \begin{align*}
+        (\mu^a P)(z)
+        &=\sum_{y\in S}\mu^a(y)p(y,z)
+        =\EE_a\left(\sum_{k=0}^{\tau_a-1}p(X_k,z)\right)\\
+        &=\EE_a\left(\sum_{k=1}^{\tau_a}\PP(X_k=z\mid\mathcal F_{k-1})\right)
+        =\EE_a\left(\sum_{k=1}^{\tau_a}\mathbbm{1}_{\{X_k=z\}}\right).
+    \end{align*}
+    In the third equality we shifted the index by one and used
+    $\{k\leq\tau_a\}=\{\tau_a\geq k\}\in\mathcal F_{k-1}$; the last
+    equality is the tower property. Since $X_0=X_{\tau_a}=a$ on
+    $\{\tau_a<\infty\}$,
+    $$\sum_{k=1}^{\tau_a}\mathbbm{1}_{\{X_k=z\}}
+    -\sum_{k=0}^{\tau_a-1}\mathbbm{1}_{\{X_k=z\}}
+    =\mathbbm{1}_{\{a=z\}}-\mathbbm{1}_{\{a=z\}}=0,$$
+    where recurrence gives $\tau_a<\infty$ almost surely. Hence
+    $(\mu^a P)(z)=\mu^a(z)$.
+
+    The identity $\mu^a(a)=1$ follows because $X_k=a$ for some
+    $0\leq k<\tau_a$ only when $k=0$. Summing the definition over $z$
+    and interchanging the sum and the expectation gives
+    $$\sum_{z\in S}\mu^a(z)
+    =\EE_a\left(\sum_{k=0}^{\tau_a-1}\sum_{z\in S}
+    \mathbbm{1}_{\{X_k=z\}}\right)
+    =\EE_a(\tau_a).$$
+
+    It remains to check that each $\mu^a(z)$ is finite and positive.
+    For positivity, irreducibility gives a path from $a$ to $z$ which
+    does not visit $a$ after time $0$; this path has positive
+    probability, so $\mu^a(z)\geq\PP_a(\tau_z<\tau_a)>0$.
+    For finiteness, let $q_z=\PP_z(\tau_a<T_z^+)>0$, which is positive
+    for the same reason. Each visit to $z$ before $\tau_a$ is, by the
+    strong Markov property, followed by a fresh attempt to reach $a$
+    before returning to $z$; these attempts are independent and each
+    succeeds with probability $q_z$. Hence the number of visits to $z$
+    before $\tau_a$ is stochastically dominated by a geometric random
+    variable with parameter $q_z$, and
+    $\mu^a(z)\leq1/q_z<\infty$.
+\end{proofbox}
+
+We shall also use the following equivalent expression for $\mu^a$.
+
+\begin{lemmabox}
+    \label{lem:excursion-series}
+    For every $z\in S$,
+    $$\mu^a(z)=\sum_{k=1}^{\infty}\PP_a\bigl(X_k=z,\ \tau_a\geq k\bigr)
+    =\sum_{k=1}^{\infty}\PP_a\bigl(X_1\neq a,\ldots,X_{k-1}\neq a,
+    X_k=z\bigr).$$
+\end{lemmabox}
+\begin{proofbox}
+    Since $\{\tau_a\geq k\}=\{X_1\neq a,\ldots,X_{k-1}\neq a\}$, the two
+    series coincide. For their common value, use monotone convergence
+    and the identity
+    $\sum_{k=1}^{\tau_a}\mathbbm{1}_{\{X_k=z\}}
+    =\sum_{k=0}^{\tau_a-1}\mathbbm{1}_{\{X_k=z\}}$ established above:
+    $$\sum_{k=1}^{\infty}\PP_a(X_k=z,\tau_a\geq k)
+    =\EE_a\left(\sum_{k=1}^{\tau_a}\mathbbm{1}_{\{X_k=z\}}\right)
+    =\mu^a(z).$$
+\end{proofbox}
+
+\subsection{Uniqueness of the Invariant Measure}
+
+The next argument is the core of the uniqueness statement. It shows
+that any invariant measure is a multiple of the excursion measure
+$\mu^a$.
+
+\begin{theorembox}[Proportionality of invariant measures]
+    \label{thm:invariant-proportional}
+    Let the chain be irreducible and recurrent, let $a\in S$, and let
+    $\nu$ be an invariant measure. Then
+    $$\nu(z)=\nu(a)\mu^a(z),\qquad z\in S.$$
+\end{theorembox}
+\begin{proofbox}
+    Starting from invariance and separating the case $y=a$, we obtain
+    $$\nu(z)=\nu(a)p(a,z)+\sum_{y_1\neq a}\nu(y_1)p(y_1,z).$$
+    Applying invariance to each $\nu(y_1)$ and separating again gives
+    $$\nu(z)=\nu(a)\bigl[p(a,z)+\sum_{y_1\neq a}p(a,y_1)p(y_1,z)\bigr]
+    +\sum_{y_1,y_2\neq a}\nu(y_2)p(y_2,y_1)p(y_1,z).$$
+    Iterating this decomposition $n$ times yields
+    $$\nu(z)=\nu(a)\sum_{k=1}^{n}
+    \sum_{y_1,\ldots,y_{k-1}\neq a}
+    p(a,y_1)p(y_1,y_2)\cdots p(y_{k-1},z)+R_n(z),$$
+    where
+    $$R_n(z)=\sum_{y_1,\ldots,y_n\neq a}
+    \nu(y_n)p(y_n,y_{n-1})\cdots p(y_1,z)\geq0.$$
+    The inner sum is exactly
+    $$\PP_a(X_1\neq a,\ldots,X_{k-1}\neq a,X_k=z)
+    =\PP_a(X_k=z,\ \tau_a\geq k).$$
+    Hence, for every $n$,
+    $$\nu(z)\geq\nu(a)\sum_{k=1}^{n}\PP_a(X_k=z,\ \tau_a\geq k).$$
+    Letting $n\to\infty$ and using Lemma~\ref{lem:excursion-series},
+    we obtain the inequality
+    $$\nu(z)\geq\nu(a)\mu^a(z),\qquad z\in S.$$
+
+    For the reverse inequality, fix $z\in S$ and choose $n$ with
+    $p^{(n)}(z,a)>0$. Such an $n$ exists by irreducibility. Iterating
+    invariance gives $\nu P^n=\nu$, so this inequality yields
+    $$\nu(a)=\sum_{z\in S}\nu(z)p^{(n)}(z,a)
+    \geq\nu(a)\sum_{z\in S}\mu^a(z)p^{(n)}(z,a).$$
+    Since $\mu^a$ is invariant,
+    $$\sum_{z\in S}\mu^a(z)p^{(n)}(z,a)
+    =(\mu^a P^n)(a)=\mu^a(a)=1.$$
+    Consequently $\nu(a)\geq\nu(a)$, so equality holds throughout.
+    Every summand on the right is nonnegative, and the summand indexed
+    by $z$ is multiplied by the positive number $p^{(n)}(z,a)$.
+    Therefore $\nu(z)=\nu(a)\mu^a(z)$, as required.
+\end{proofbox}
+
+\begin{proofbox}
+    We now prove Theorem~\ref{thm:invariant-measure-uniqueness}.
+    Proposition~\ref{prop:excursion-invariant} provides an invariant
+    measure $\mu^a$. If $\nu$ is another invariant measure, then
+    Theorem~\ref{thm:invariant-proportional} gives
+    $\nu=\nu(a)\mu^a$; since $\mu^a(z)>0$ for every $z$, necessarily
+    $\nu(a)>0$. Thus $\nu$ is a positive multiple of $\mu^a$, proving
+    uniqueness up to constants. The total mass of $\mu^a$ is
+    $\EE_a(\tau_a)$, so $\mu^a$ can be normalized to a probability
+    exactly when $\EE_a(\tau_a)<\infty$, that is, exactly when the
+    chain is positive recurrent.
+\end{proofbox}
+
+\subsection{Positive Recurrence}
+
+Recall from Section~\ref{sec:markov-recurrence} that an irreducible
+chain is positive recurrent when $\EE_x(T_x^+)<\infty$ for its states.
+
+\begin{theorembox}[Stationary distribution]
+    \label{thm:stationary-distribution}
+    Let the chain be irreducible and positive recurrent. Then it has a
+    unique stationary distribution $\pi$, given by
+    $$\pi(z)=\frac{\mu^a(z)}{\EE_a(\tau_a)}
+    =\frac{1}{\EE_z(\tau_z)},\qquad z\in S,$$
+    for any fixed $a\in S$.
+\end{theorembox}
+\begin{proofbox}
+    By Proposition~\ref{prop:excursion-invariant},
+    $\sum_{z}\mu^a(z)=\EE_a(\tau_a)<\infty$, so
+    $\pi=\mu^a/\EE_a(\tau_a)$ is a stationary distribution. Its
+    uniqueness follows from Theorem~\ref{thm:invariant-measure-uniqueness}.
+    Taking $a=z$ and using $\mu^z(z)=1$ gives the second expression.
+\end{proofbox}
+
+\subsection{Ergodic Theorems}
+
+\begin{theorembox}[Pointwise ergodic theorem]
+    \label{thm:markov-slln}
+    Let the chain be irreducible and positive recurrent with stationary
+    distribution $\pi$. For every $x,y\in S$,
+    $$\frac{N_n(y)}{n}=\frac1n\sum_{k=1}^{n}
+    \mathbbm{1}_{\{X_k=y\}}\longrightarrow\pi(y)
+    \qquad\PP_x\text{-almost surely}.$$
+\end{theorembox}
+\begin{proofbox}
+    We first take $x=y$ and write $\tau_1=T_y^+$,
+    $\tau_k=\inf\{n>\tau_{k-1}:X_n=y\}$ for $k\geq2$. By the strong
+    Markov property, the increments $\tau_k-\tau_{k-1}$, $k\geq2$, are
+    independent copies of $\tau_1$ under $\PP_y$, and
+    $\EE_y(\tau_1)<\infty$ because $y$ is positive recurrent. The
+    strong law of large numbers gives
+    $$\frac{\tau_k}{k}
+    =\frac{\tau_1+(\tau_2-\tau_1)+\cdots+(\tau_k-\tau_{k-1})}{k}
+    \longrightarrow\EE_y(\tau_1)\qquad\PP_y\text{-a.s.}$$
+    If $N_n(y)=k$, then exactly $k$ visits to $y$ occur up to time $n$,
+    so $\tau_k\leq n<\tau_{k+1}$. Dividing by $k=N_n(y)$ gives
+    $$\frac{\tau_k}{k}\leq\frac{n}{N_n(y)}
+    <\frac{\tau_{k+1}}{k}
+    =\frac{\tau_{k+1}}{k+1}\cdot\frac{k+1}{k}.$$
+    Since $N_n(y)\to\infty$ $\PP_y$-a.s., the right-hand side tends to
+    $\EE_y(\tau_1)$. Hence $n/N_n(y)\to\EE_y(\tau_1)$ and therefore
+    $N_n(y)/n\to1/\EE_y(\tau_1)=\pi(y)$.
+
+    Now let $x\neq y$ and put $T_y=\inf\{n\geq0:X_n=y\}$. Since the
+    chain is irreducible and recurrent, $T_y<\infty$ $\PP_x$-a.s.
+    By the strong Markov property, conditional on $\mathcal F_{T_y}$,
+    the post-$T_y$ chain is a copy of the chain started at $y$. The
+    visits to $y$ up to time $n$ differ by at most one from the number
+    of post-$T_y$ visits up to time $n-T_y$, and
+    $(n-T_y)/n\to1$. The case $x=y$ therefore gives
+    $N_n(y)/n\to\pi(y)$ $\PP_x$-a.s.
+\end{proofbox}
+
+\begin{corollarybox}[Cesàro convergence of transition probabilities]
+    \label{cor:cesaro-transition}
+    Under the hypotheses of Theorem~\ref{thm:markov-slln}, for all
+    $x,y\in S$,
+    $$\frac1n\sum_{k=1}^{n}p^{(k)}(x,y)\longrightarrow\pi(y).$$
+\end{corollarybox}
+\begin{proofbox}
+    Take expectations in Theorem~\ref{thm:markov-slln}. Since
+    $0\leq N_n(y)/n\leq1$, bounded convergence applies, and
+    $$\EE_x\left(\frac{N_n(y)}{n}\right)
+    =\frac1n\sum_{k=1}^{n}\PP_x(X_k=y)
+    =\frac1n\sum_{k=1}^{n}p^{(k)}(x,y).$$
+\end{proofbox}
+
+\subsection{Periodicity and Convergence}
+
+The Cesàro averages converge, but the transition probabilities
+themselves need not. Periodicity is the only remaining obstruction.
+
+\begin{definitionbox}[Period]
+    For $x\in S$, let $I_x=\{n\geq1:p^{(n)}(x,x)>0\}$ and
+    $$d_x=\gcd I_x.$$
+    The chain is \emph{aperiodic} if $d_x=1$ for some (equivalently,
+    every) $x\in S$.
+\end{definitionbox}
+
+For an irreducible chain, $d_x$ does not depend on $x$; we call the
+common value the \emph{period} of the chain. The period can also be
+computed from the first-return probabilities
+$f^{(n)}(x,x)=\PP_x(T_x^+=n)$, because
+$\gcd\{n\geq1:f^{(n)}(x,x)>0\}=d_x$.
+
+We use the following standard form of the renewal theorem.
+
+\begin{lemmabox}[Renewal theorem]
+    \label{lem:renewal}
+    Let $(u_n)_{n\geq0}$ satisfy
+    $$u_n=a_n+\sum_{k=1}^{n}f_ku_{n-k},\qquad n\geq0,$$
+    where $f_k\geq0$, $\sum_{k\geq1}f_k=1$,
+    $\mu=\sum_{k\geq1}kf_k<\infty$, the support $\{k:f_k>0\}$ has
+    greatest common divisor $1$, and $a_n\geq0$ with
+    $\sum_{n\geq0}a_n<\infty$. Then
+    $$u_n\longrightarrow\frac1\mu\sum_{n\geq0}a_n.$$
+\end{lemmabox}
+
+\begin{theorembox}[Convergence of transition probabilities]
+    \label{thm:transition-convergence}
+    Let the chain be irreducible, positive recurrent and aperiodic, with
+    stationary distribution $\pi$. Then for all $x,y\in S$,
+    $$p^{(n)}(x,y)\longrightarrow\pi(y),\qquad n\to\infty.$$
+\end{theorembox}
+\begin{proofbox}
+    Let $f^{(k)}(x,y)=\PP_x(T_y^+=k)$. Decomposing at the first visit to
+    $y$ gives, for $n\geq0$,
+    $$p^{(n)}(x,y)=\delta_{x,y}\delta_{n,0}
+    +\sum_{k=1}^{n}f^{(k)}(x,y)p^{(n-k)}(y,y),
+    \qquad n\geq0.$$
+    For $x=y$, the coefficients $f^{(k)}(y,y)$ form a probability
+    distribution by recurrence, have finite mean $\EE_y(\tau_y)$ by
+    positive recurrence, and have aperiodic support by hypothesis.
+    Lemma~\ref{lem:renewal} with $a_0=1$ and $a_n=0$ for $n\geq1$ gives
+    $$p^{(n)}(y,y)\longrightarrow
+    \frac1{\EE_y(\tau_y)}=\pi(y).$$
+    For $x\neq y$ we do not apply the renewal theorem directly. The same
+    decomposition, with the second factor $p^{(n-k)}(y,y)$ now known to
+    converge, shows that
+    $$p^{(n)}(x,y)=\sum_{k=1}^{n}f^{(k)}(x,y)p^{(n-k)}(y,y)
+    \longrightarrow\pi(y).$$
+    Indeed, $f^{(k)}(x,y)$ is a probability distribution on
+    $\{1,2,\ldots\}$ because $\PP_x(T_y^+<\infty)=1$. Given
+    $\varepsilon>0$, choose $K$ with
+    $\sum_{k>K}f^{(k)}(x,y)<\varepsilon$, and then take $n$ so large
+    that $|p^{(n-k)}(y,y)-\pi(y)|<\varepsilon$ for every
+    $1\leq k\leq K$.
+\end{proofbox}
+
+\begin{examplebox}[Periodicity matters]
+    On $S=\{0,1\}$ let $p(0,1)=p(1,0)=1$. The chain is irreducible and
+    positive recurrent, with stationary distribution
+    $\pi(0)=\pi(1)=1/2$, and its period is $2$. Nevertheless
+    $$p^{(n)}(0,0)=\begin{cases}1,&n\text{ even},\\0,&n\text{ odd},\end{cases}$$
+    so $p^{(n)}(0,0)$ does not converge to $\pi(0)$. The Cesàro
+    averages of Corollary~\ref{cor:cesaro-transition} still converge
+    to $1/2$.
+\end{examplebox}
+
+\begin{remarkbox}
+    For a null recurrent chain the invariant measure is infinite, and
+    the analogues of the ergodic theorems hold with $\pi=0$:
+    $N_n(y)/n\to0$ almost surely and
+    $n^{-1}\sum_{k=1}^{n}p^{(k)}(x,y)\to0$. The simple symmetric random
+    walk on $\ZZ$ is the basic example.
+\end{remarkbox}
+
+
+\section{Branching Processes}
+
+\begin{definitionbox}[Galton--Watson process]
+    Start with one individual, $Z_0 = 1$. For $n\geq1$, let
+    $\xi_n^{(j)}$ be the number of children of the $j$th individual
+    in generation $n-1$. Assume that all $\xi_n^{(j)}$ are independent
+    and identically distributed, with
+    $p_k = \PP(\xi_n^{(j)}=k)$ for $k\geq0$. The population size in
+    generation $n$ is
+    $$Z_n = \sum_{j=1}^{Z_{n-1}}\xi_n^{(j)},$$
+    where an empty sum is zero. Thus $0$ is an absorbing state.
+    The offspring probability generating function is
+    $$G(s) = \EE(s^{\xi_1^{(1)}})
+    = \sum_{k=0}^{\infty}p_k s^k,\qquad 0\leq s\leq1,$$
+    with $0^0=1$.
+\end{definitionbox}
+
+\begin{theorembox}[Extinction probability]
+    Let $q_n = \PP(Z_n=0)$ and let
+    $q = \PP(\text{the population eventually becomes extinct})$.
+    Then $q_0=0$ and
+    $$q_{n+1}=G(q_n),\qquad q_n=G^{\circ n}(0),\qquad q_n\uparrow q.$$
+    The extinction probability $q$ is the smallest solution of
+    $G(s)=s$ in $[0,1]$.
+\end{theorembox}
+\begin{proofbox}
+    The events $\{Z_n=0\}$ increase because $0$ is absorbing, and
+    their union is the event of eventual extinction. Conditioning on
+    the first generation, whose descendants form independent copies
+    of the process, gives
+    $$q_{n+1}=\sum_{k=0}^{\infty}p_k q_n^k=G(q_n).$$
+    The generating function is continuous and nondecreasing on
+    $[0,1]$, so $q=G(q)$. If $s\in[0,1]$ is any fixed point of $G$,
+    induction gives $q_n=G^{\circ n}(0)\leq G^{\circ n}(s)=s$.
+    Taking the limit proves that $q$ is the smallest fixed point.
+\end{proofbox}
+
+\begin{propositionbox}[Mean offspring and extinction]
+    Suppose the mean offspring number $m=\sum_{k\geq0}kp_k$ is finite.
+    If $p_1=1$, then $Z_n=1$ for every $n$ and $q=0$. Otherwise,
+    $$q=1 \quad\text{if }m\leq1,\qquad
+    q<1 \quad\text{if }m>1.$$
+\end{propositionbox}
+\begin{proofbox}
+    If $p_1\ne1$, either $p_0=1$ or some $p_k>0$ for $k\geq2$.
+    In the former case $q=1$. In the latter, $G$ is strictly convex
+    on $[0,1]$, $G(1)=1$, and its left derivative at $1$ is $m$.
+    If $m\leq1$, strict convexity gives $G(s)>s$ for $0\leq s<1$,
+    so $1$ is the only fixed point. If $m>1$, then $G(s)<s$ for
+    $s<1$ sufficiently close to $1$; since $G(0)\geq0$, continuity
+    gives a fixed point in $[0,1)$, and hence $q<1$.
+\end{proofbox}
+
+\begin{examplebox}
+    Suppose an individual has no children with probability $a$ and
+    two children with probability $1-a$, where $0<a<1$. Then
+    $G(s)=a+(1-a)s^2$ and $m=2(1-a)$. The smallest fixed point is
+    $$q=\begin{cases}
+        1, & a\geq \frac12,\\[2pt]
+        \dfrac{a}{1-a}, & a<\frac12.
+    \end{cases}$$
+\end{examplebox}

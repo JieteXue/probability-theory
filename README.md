@@ -30,7 +30,12 @@ probability-theory/
 ├── mathematics.cls
 ├── chapters/
 │   ├── chap_01.tex
-│   └── chap_02.tex
+│   ├── chap_02.tex
+│   ├── chap_03.tex
+│   ├── chap_04.tex
+│   ├── chap_05.tex
+│   ├── chap_06.tex
+│   └── chap_07.tex
 ├── build/
 └── README.md
 ```
@@ -54,23 +59,26 @@ The main reference for this project is:
 Publisher page:
 [Oxford University Press: *Probability and Random Processes*](https://india.oup.com/product/probability-and-random-processes-9780198847595)
 
-## Current Status
+## Chapter Overview
 
-The chapter structure is still under development and is currently somewhat
-mixed. For example, Chapter 2 combines:
+1. Events and Probability
+2. Random Variables and Distributions
+3. Expectation and Moment Inequalities
+4. Convergence and Limit Theorems
+5. Characteristic Functions
+6. Markov Chains and Branching Processes
+7. Martingales
 
-- random variables and their distributions;
-- expectation, variance, and covariance;
-- multivariate normal distributions;
-- Hölder's and Minkowski's inequalities;
-- modes of convergence;
-- the laws of large numbers; and
-- the central limit theorem.
+Chapter 4 now collects the convergence theorems for expectations
+(monotone convergence, Fatou's lemma and dominated convergence) next to
+the other limit theorems. Chapter 5 develops characteristic functions
+and their use in weak convergence. Chapter 6 treats Markov chains,
+including invariant measures, positive recurrence, ergodic theorems and
+branching processes. Chapter 7 develops martingales, stopping times and
+martingale convergence.
 
-The material may later be reorganized into chapters on random variables and
-distributions, integration and moments, convergence, and limit theorems.
-The current structure is mainly intended to support continued writing and
-revision rather than to represent the final textbook organization.
+This organization is still subject to revision as the notes grow, but each
+chapter now has a coherent theme and can be developed independently.
 
 ## Template Interface
 

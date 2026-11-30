@@ -57,6 +57,54 @@
     This is also called \emph{weak convergence}.
 \end{definitionbox}
 
+\section{Convergence of Expectations}
+
+The following convergence theorems are used repeatedly in the rest of
+the notes.
+
+\begin{theorembox}[Monotone convergence]
+    If $0 \leq X_n\uparrow X$ almost surely, then
+    $\EE(X_n)\uparrow\EE(X)$, allowing infinite expectations.
+\end{theorembox}
+
+\begin{theorembox}[Fatou's lemma]
+    For nonnegative random variables $X_n$,
+    $$\EE\left(\liminf_{n \to \infty}X_n\right)
+    \leq \liminf_{n \to \infty}\EE(X_n).$$
+\end{theorembox}
+\begin{proofbox}
+    Set $Y_n = \inf_{k \geq n}X_k$. Then $Y_n\uparrow\liminf X_n$
+    and $\EE(Y_n) \leq \inf_{k \geq n}\EE(X_k)$. Monotone convergence
+    yields the result.
+\end{proofbox}
+
+\begin{corollarybox}[Reverse Fatou lemma]
+    If $X_n \leq Y$ almost surely for every $n$, where $\EE|Y|<\infty$, then
+    $$\EE\left(\limsup_{n \to \infty}X_n\right)
+    \geq \limsup_{n \to \infty}\EE(X_n).$$
+    The expectations may equal $-\infty$.
+\end{corollarybox}
+\begin{proofbox}
+    Apply Fatou's lemma to $Y - X_n \geq 0$. Since $Y$ is integrable,
+    $$\EE(Y) - \EE(\limsup X_n)
+    \leq \liminf_{n \to \infty}\bigl(\EE(Y) - \EE(X_n)\bigr)
+    = \EE(Y) - \limsup_{n \to \infty}\EE(X_n).$$
+\end{proofbox}
+
+\begin{theorembox}[Dominated convergence theorem]\label{thm:dominated-convergence}
+    Let $Z_n$ and $Z$ be random variables such that $Z_n\to Z$ almost
+    surely and $|Z_n|\leq W$ almost surely for some random variable
+    $W$ with $\EE(W)<\infty$. Then
+    $$\EE(Z_n)\longrightarrow\EE(Z).$$
+\end{theorembox}
+
+The dominated convergence theorem also gives convergence in $L^1$: if
+$X_n \to X$ almost surely and $|X_n|\leq Y$ for an integrable $Y$,
+then $|X|\leq Y$ almost surely. Applying the theorem to
+$|X_n - X|\leq2Y$ gives
+$$\EE|X_n - X|\longrightarrow0.$$
+In particular, the hypothesis holds if $\EE(\sup_n|X_n|) < \infty$.
+
 \section{Laws of Large Numbers}
 
 \subsection{Weak Law of Large Numbers}
@@ -108,13 +156,6 @@
 \end{remarkbox}
 
 \subsection{Strong Law of Large Numbers}
-
-\begin{theorembox}[Dominated convergence theorem]\label{thm:dominated-convergence}
-    Let $Z_n$ and $Z$ be random variables such that $Z_n\to Z$ almost
-    surely and $|Z_n|\leq W$ almost surely for some random variable
-    $W$ with $\EE(W)<\infty$. Then
-    $$\EE(Z_n)\longrightarrow\EE(Z).$$
-\end{theorembox}
 
 \begin{lemmabox}[Cesaro's lemma]\label{lem:cesaro}
     If $a_n\to a$, then

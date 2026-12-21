@@ -614,6 +614,41 @@ $\mathcal L f$ is bounded.
     martingale.
 \end{proofbox}
 
+\begin{propositionbox}[Martingale characterization of the generator]
+    \label{prop:generator-martingale-characterization}
+    Let $(X_n)_{n\geq0}$ be an $S$-valued process adapted to
+    $(\mathcal F_n)$. Suppose that for every bounded $f:S\to\RR$
+    there is a bounded function $\mathcal Lf:S\to\RR$ such that
+    $$M_n^f:=f(X_n)-f(X_0)-\sum_{k=0}^{n-1}(\mathcal Lf)(X_k),
+    \qquad n\geq0,$$
+    is an $(\mathcal F_n)$-martingale. Then $(X_n)_{n\geq0}$ is a
+    time-homogeneous Markov chain, and $\mathcal L$ is its generator.
+\end{propositionbox}
+\begin{proofbox}
+    For every $n\geq0$ and every bounded $f:S\to\RR$, the martingale
+    property gives
+    $$\EE\bigl(f(X_{n+1})-f(X_n)-(\mathcal Lf)(X_n)\mid\mathcal F_n\bigr)=0.$$
+    Hence
+    $$\EE\bigl(f(X_{n+1})\mid\mathcal F_n\bigr)
+    =f(X_n)+(\mathcal Lf)(X_n).$$
+    Apply this identity to $f=\mathbbm{1}_{\{y\}}$, $y\in S$, and put
+    $$p(x,y)=\mathbbm{1}_{\{x=y\}}+(\mathcal L\mathbbm{1}_{\{y\}})(x),
+    \qquad x,y\in S.$$
+    Then $\PP(X_{n+1}=y\mid\mathcal F_n)=p(X_n,y)$. In particular,
+    $p(x,y)\geq0$ and $\sum_{y\in S}p(x,y)=1$ for every state $x$
+    reached with positive probability; on states that are never reached,
+    $p(x,\,\cdot\,)$ may be defined arbitrarily. Moreover, for every
+    bounded $f$,
+    $$\EE\bigl(f(X_{n+1})\mid\mathcal F_n\bigr)
+    =\sum_{y\in S}p(X_n,y)f(y).$$
+    Thus, on every history of positive probability, the conditional law
+    of $X_{n+1}$ depends on the past only through the current state
+    $X_n$, and does not depend on $n$. Therefore $(X_n)$ is a
+    time-homogeneous Markov chain with transition matrix $p$.
+    Finally, writing $(Pf)(x)=\sum_y p(x,y)f(y)$, we have
+    $Pf=f+\mathcal Lf$, so $\mathcal L=P-\mathrm{id}$ is its generator.
+\end{proofbox}
+
 \needspace{0.30\textheight}
 \subsection{Maximum principle}
 
@@ -707,6 +742,35 @@ $$\frac{\dd Q_N}{\dd\PP_{x_0}}=h(X_N).$$
     Hence, under $Q_N$, the transition probabilities of $X$ are
     $p^h(x,y)$, as required.
 \end{proofbox}
+
+\begin{remarkbox}[Direct verification of the transformed generator]
+    The generator formula can also be checked directly from the change
+    of measure, without first identifying the transition matrix. Let
+    $A\in\mathcal F_n$ and let $f$ be bounded. Since
+    $Q|_{\mathcal F_n}$ has density $h(X_n)$ with respect to $\PP_{x_0}$,
+    the tower property and the Markov property give
+    \begin{align*}
+    \EE^{Q}\bigl(f(X_{n+1})\mathbbm{1}_A\bigr)
+    &=\EE_{x_0}\bigl(f(X_{n+1})h(X_n)\mathbbm{1}_A\bigr)\\
+    &=\EE_{x_0}\bigl(h(X_n)\EE_{x_0}(f(X_{n+1})\mid\mathcal F_n)\mathbbm{1}_A\bigr)\\
+    &=\EE_{x_0}\bigl((P(hf))(X_n)\mathbbm{1}_A\bigr).
+    \end{align*}
+    On the other hand, with
+    $\mathcal L^h f=h^{-1}\mathcal L(hf)$, we have
+    $f+\mathcal L^h f=h^{-1}P(hf)$, and therefore
+    \begin{align*}
+    \EE^{Q}\bigl((f+\mathcal L^h f)(X_n)\mathbbm{1}_A\bigr)
+    &=\EE_{x_0}\bigl(h(X_n)(f+\mathcal L^h f)(X_n)\mathbbm{1}_A\bigr)\\
+    &=\EE_{x_0}\bigl((hf+\mathcal L(hf))(X_n)\mathbbm{1}_A\bigr)\\
+    &=\EE_{x_0}\bigl((P(hf))(X_n)\mathbbm{1}_A\bigr).
+    \end{align*}
+    The two expressions are equal for every $A\in\mathcal F_n$.
+    Consequently,
+    $$\EE^{Q}\bigl(f(X_{n+1})\mid\mathcal F_n\bigr)
+    =(f+\mathcal L^h f)(X_n),$$
+    which is precisely the martingale relation for the generator
+    $\mathcal L^h$.
+\end{remarkbox}
 
 \section{Branching Processes}
 

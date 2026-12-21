@@ -35,7 +35,8 @@ probability-theory/
 │   ├── chap_04.tex
 │   ├── chap_05.tex
 │   ├── chap_06.tex
-│   └── chap_07.tex
+│   ├── chap_07.tex
+│   └── chap_08.tex
 ├── build/
 └── README.md
 ```
@@ -68,6 +69,7 @@ Publisher page:
 5. Characteristic Functions
 6. Markov Chains and Branching Processes
 7. Martingales
+8. Random Walks and Diffusions
 
 Chapter 4 now collects the convergence theorems for expectations
 (monotone convergence, Fatou's lemma and dominated convergence) next to
@@ -76,6 +78,11 @@ and their use in weak convergence. Chapter 6 treats Markov chains,
 including invariant measures, positive recurrence, ergodic theorems and
 branching processes. Chapter 7 develops martingales, stopping times and
 martingale convergence.
+
+Chapter 8 connects simple random walks with diffusion processes. It
+develops the discrete backward and forward heat equations, the Gaussian
+heat kernel of Brownian motion, the local moment conditions for a
+diffusion, and their realization by a stochastic differential equation.
 
 This organization is still subject to revision as the notes grow, but each
 chapter now has a coherent theme and can be developed independently.

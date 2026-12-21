@@ -1,0 +1,349 @@
+\chapter{Random Walks and Diffusions}
+\label{chap:random-walks-diffusions}
+
+This chapter passes from the discrete-time random walk to its continuous
+counterpart. The transition probabilities of the walk satisfy a discrete
+heat equation. The Gaussian heat kernel of Brownian motion is the
+continuous-space analogue, and Brownian motion is the basic example of a diffusion. We finish
+with the local moment conditions that characterize a diffusion and with
+their realization through a stochastic differential equation.
+
+\section{Simple Random Walk and the Discrete Heat Equation}
+\label{sec:random-walk-heat-equation}
+
+Let $e_1,\ldots,e_d$ be the standard basis of $\ZZ^d$. A \emph{simple
+symmetric random walk} on $\ZZ^d$ started at $x$ is
+$$X_n=x+\xi_1+\cdots+\xi_n,\qquad n\geq0,$$
+where the increments are independent and each $\xi_k$ is uniformly
+distributed on the set $\{\pm e_1,\ldots,\pm e_d\}$. Write
+$x\sim y$ if $|x-y|=1$ in the Euclidean norm. The one-step transition
+probability is
+$$p(x,y)=
+\begin{cases}
+\dfrac{1}{2d},&x\sim y,\\[4pt]
+0,&\text{otherwise}.
+\end{cases}$$
+For $n\geq1$, write $p^{(n)}(x,y)=\PP_x(X_n=y)$ and set
+$p^{(0)}(x,y)=\mathbbm{1}_{\{x=y\}}$. In particular, $p^{(n)}$ is the
+$n$-fold convolution of $p$ with itself, and the Markov property gives
+the Chapman--Kolmogorov equations
+$$p^{(n+m)}(x,y)=\sum_{z\in\ZZ^d}p^{(n)}(x,z)p^{(m)}(z,y),
+\qquad n,m\geq0.$$
+
+The transition operator and generator are
+\begin{align*}
+(Pf)(x)&=\sum_{y\in\ZZ^d}p(x,y)f(y)
+=\frac{1}{2d}\sum_{i=1}^{d}\bigl(f(x+e_i)+f(x-e_i)\bigr),\\
+(\mathcal L f)(x)&=\sum_{y\in\ZZ^d}p(x,y)\bigl(f(y)-f(x)\bigr)
+=(Pf)(x)-f(x)
+\end{align*}
+for suitable functions $f:\ZZ^d\to\RR$, for instance bounded functions or
+functions with at most polynomial growth. Thus
+$$\mathcal L f(x)=\frac{1}{2d}\sum_{i=1}^{d}
+\bigl(f(x+e_i)+f(x-e_i)-2f(x)\bigr)
+=\frac{1}{2d}(\Delta_d f)(x),$$
+where $\Delta_d$ is the discrete Laplacian on $\ZZ^d$. This is exactly the
+generator from Proposition~\ref{prop:dynkin}, so
+$$f(X_n)-f(X_0)-\sum_{k=0}^{n-1}(\mathcal L f)(X_k)$$
+is a martingale.
+
+\begin{propositionbox}[Discrete backward and forward equations]
+    \label{prop:discrete-kolmogorov}
+    For all $n\geq0$ and $x,y\in\ZZ^d$,
+    $$p^{(n+1)}(x,y)-p^{(n)}(x,y)
+    =\bigl(\mathcal L p^{(n)}(\,\cdot\,,y)\bigr)(x)
+    =(\mathcal L_x p^{(n)})(x,y),$$
+    and
+    $$p^{(n+1)}(x,y)-p^{(n)}(x,y)
+    =\bigl(\mathcal L_y^*p^{(n)}(x,\,\cdot\,)\bigr)(y),$$
+    where
+    $$(\mathcal L^*g)(y)=\sum_{z\in\ZZ^d}p(z,y)\bigl(g(z)-g(y)\bigr).$$
+    For the simple symmetric random walk, $p$ is symmetric, hence
+    $\mathcal L^*=\mathcal L$ and
+    $$p^{(n+1)}(x,y)-p^{(n)}(x,y)
+    =\frac{1}{2d}(\Delta_xp^{(n)})(x,y)
+    =\frac{1}{2d}(\Delta_yp^{(n)})(x,y).$$
+\end{propositionbox}
+\begin{proofbox}
+    By the Chapman--Kolmogorov equation and $\sum_zp(x,z)=1$,
+    \begin{align*}
+    p^{(n+1)}(x,y)-p^{(n)}(x,y)
+    &=\sum_{z\in\ZZ^d}p(x,z)p^{(n)}(z,y)
+      -p^{(n)}(x,y)\sum_{z\in\ZZ^d}p(x,z)\\
+    &=\sum_{z\in\ZZ^d}p(x,z)\bigl(p^{(n)}(z,y)-p^{(n)}(x,y)\bigr)\\
+    &=(\mathcal L p^{(n)}(\,\cdot\,,y))(x).
+    \end{align*}
+    Similarly, using $\sum_zp(z,y)=1$,
+    \begin{align*}
+    p^{(n+1)}(x,y)-p^{(n)}(x,y)
+    &=\sum_{z\in\ZZ^d}p^{(n)}(x,z)p(z,y)
+      -p^{(n)}(x,y)\sum_{z\in\ZZ^d}p(z,y)\\
+    &=\sum_{z\in\ZZ^d}p(z,y)\bigl(p^{(n)}(x,z)-p^{(n)}(x,y)\bigr)\\
+    &=(\mathcal L_y^*p^{(n)}(x,\,\cdot\,))(y).
+    \end{align*}
+    Symmetry $p(x,y)=p(y,x)$ gives $\mathcal L^*=\mathcal L$.
+    Inserting the definition of $\mathcal L$ yields the discrete
+    Laplacian identities.
+\end{proofbox}
+
+The first identity is the \emph{backward equation}: it differentiates in
+the starting point $x$. The second is the \emph{forward equation}: it
+acts on the terminal variable $y$ by the adjoint generator. Both describe
+the same evolution of the law in the time index $n$.
+
+\begin{examplebox}[One-dimensional nearest-neighbour walk]
+    When $d=1$, the walk has $\pm1$ increments with probability $1/2$, so
+    $p^{(n)}(x,y)=p^{(n)}(0,y-x)$ and the backward equation reads
+    $$p^{(n+1)}(x,y)-p^{(n)}(x,y)
+    =\frac{1}{2}\bigl(p^{(n)}(x+1,y)+p^{(n)}(x-1,y)-2p^{(n)}(x,y)\bigr).$$
+    Thus the $n$-step transition probabilities solve the discrete heat
+    equation in the spatial variable. Only the exponent of the scaled
+    Laplacian differs from the Brownian kernel below.
+\end{examplebox}
+
+\section{Brownian Motion and its Heat Kernel}
+\label{sec:brownian-heat-kernel}
+
+Let $(B_t)_{t\geq0}$ be standard Brownian motion in $\RR^d$: it has
+continuous sample paths, starts at $0$, and its increments over disjoint
+time intervals are independent, with
+$B_t-B_s\sim\mathrm N(0,(t-s)I_d)$ for $t\geq s$. Brownian motion started
+at $x$ is $x+B_t$. For $t>0$ and $x,y\in\RR^d$, its transition density is
+the Gaussian heat kernel
+$$p_t(x,y)=(2\pi t)^{-d/2}
+\exp\!\left(-\frac{|x-y|^2}{2t}\right).$$
+In particular, for every Borel set $A\subseteq\RR^d$,
+$$\PP_x(X_t\in A)=\int_Ap_t(x,y)\,\dd y.$$
+The normalization follows from
+$\int_{\RR^d}\ee^{-|z|^2/(2t)}\,\dd z=(2\pi t)^{d/2}$, and the heat kernel
+satisfies the semigroup identity
+$$\int_{\RR^d}p_s(x,z)p_t(z,y)\,\dd z=p_{s+t}(x,y),
+\qquad s,t>0.$$
+
+\begin{propositionbox}[Heat equation for Brownian motion]
+    \label{prop:brownian-heat-equation}
+    For $t>0$ and $x,y\in\RR^d$,
+    $$\frac{\partial}{\partial t}p_t(x,y)
+    =\frac12\Delta_xp_t(x,y)
+    =\frac12\Delta_yp_t(x,y),$$
+    where $\Delta_x=\sum_{i=1}^d\partial_{x_i}^2$. Moreover,
+    $p_t(x,y)\to\delta_y(x)$ as $t\downarrow0$ in the sense of
+    distributions, and the generator of Brownian motion is
+    $\mathcal L=\tfrac12\Delta$.
+\end{propositionbox}
+\begin{proofbox}
+    Write $p_t(x,y)=(2\pi t)^{-d/2}\ee^{-|x-y|^2/(2t)}$. Differentiating
+    in $t$ gives
+    $$\partial_tp_t(x,y)
+    =\left(-\frac{d}{2t}+\frac{|x-y|^2}{2t^2}\right)p_t(x,y).$$
+    Since, for $i=1,\ldots,d$,
+    $$\partial_{x_i}p_t(x,y)=-\frac{x_i-y_i}{t}p_t(x,y),$$
+    a second differentiation and summation yield
+    $$\Delta_xp_t(x,y)
+    =\left(-\frac{d}{t}+\frac{|x-y|^2}{t^2}\right)p_t(x,y)
+    =2\partial_tp_t(x,y).$$
+    The kernel is a function of $x-y$, so $\Delta_y=\Delta_x$. As
+    $t\downarrow0$, $p_t(\,\cdot\,,y)$ is an approximate identity:
+    its integral is $1$ for every $t>0$, it concentrates at $y$, and it
+    satisfies $\int_{\{|x-y|>\varepsilon\}}p_t(x,y)\,\dd x\to0$ for
+    every $\varepsilon>0$. Hence it converges to $\delta_y$ in the sense
+    of distributions. Finally,
+    $$\lim_{h\downarrow0}\frac{\EE_x(f(X_h))-f(x)}{h}
+    =\frac12\Delta f(x)$$
+    for smooth compactly supported $f$, which identifies the generator.
+\end{proofbox}
+
+Thus Brownian motion is the continuous-time, continuous-space analogue of
+the simple random walk: the discrete operator $\mathcal L=\Delta_d/(2d)$
+becomes $\Delta/2$, while the discrete time step becomes continuous time
+$t$.
+
+\section{Local Moment Conditions for Diffusions}
+\label{sec:diffusions-local-moments}
+
+We now describe a continuous-time Markov process in $\RR^d$ by the size
+and shape of its short-time increments. Let $(X_t)_{t\geq0}$ take values
+in $\RR^d$ and let $(\mathcal F_t)_{t\geq0}$ be an increasing family of
+$\sigma$-fields to which $X$ is adapted. For $h>0$, write
+$$\Delta_h^i=X_{t+h}^i-X_t^i,\qquad i=1,\ldots,d.$$
+
+\begin{definitionbox}[Diffusion with drift $b$ and covariance rate $a$]
+    \label{def:diffusion-local-moments}
+    The process $(X_t)_{t\geq0}$ is a \emph{diffusion} with drift vector
+    $b=(b^1,\ldots,b^d)$ and covariance-rate matrix
+    $a=(a^{ij})_{1\leq i,j\leq d}$ if, as $h\downarrow0$, for every
+    $t\geq0$ and all $1\leq i,j\leq d$,
+    \begin{align}
+    \EE\bigl(\Delta_h^i\Delta_h^j\mid\mathcal F_t\bigr)
+      &=a^{ij}(X_t)h+o(h),\label{eq:diffusion-second}\\
+    \EE\bigl(\Delta_h^i\mid\mathcal F_t\bigr)
+      &=b^i(X_t)h+o(h),\label{eq:diffusion-first}\\
+    \EE\bigl(\Delta_h^{i_1}\Delta_h^{i_2}\cdots\Delta_h^{i_m}
+      \mid\mathcal F_t\bigr)&=o(h),\qquad m\geq3,
+      \label{eq:diffusion-higher}
+    \end{align}
+    where the last identity holds for all choices of
+    $i_1,\ldots,i_m\in\{1,\ldots,d\}$.
+\end{definitionbox}
+
+Condition \eqref{eq:diffusion-first} says that the conditional mean
+displacement over a short interval is asymptotically $b(X_t)h$.
+Condition \eqref{eq:diffusion-second} says that products of two coordinate
+increments are asymptotically $a^{ij}(X_t)h$. Consequently, the
+conditional covariance satisfies
+\begin{align*}
+\operatorname{Cov}(\Delta_h^i,\Delta_h^j\mid\mathcal F_t)
+&=\EE(\Delta_h^i\Delta_h^j\mid\mathcal F_t)
+  -\EE(\Delta_h^i\mid\mathcal F_t)\EE(\Delta_h^j\mid\mathcal F_t)\\
+&=a^{ij}(X_t)h-b^i(X_t)b^j(X_t)h^2+o(h)\\
+&=a^{ij}(X_t)h+o(h).
+\end{align*}
+Thus $a(X_t)$ is the instantaneous covariance rate, while the drift
+contributes only to second order $h^2$. In particular, $a(x)$ is
+symmetric and positive semidefinite for every $x$.
+
+Condition \eqref{eq:diffusion-higher} is the continuous-time counterpart
+of the assumption that the random walk takes increments of fixed small
+size: moments of order at least three are negligible on the scale $h$,
+whereas second moments are of order $h$. Heuristically, a typical
+coordinate displacement has size $h^{1/2}$, its square is of order $h$,
+and its cube is $o(h)$.
+
+\begin{propositionbox}[Generator of a diffusion]
+    \label{prop:diffusion-generator}
+    Let $f\in C_c^4(\RR^d)$. For a diffusion satisfying
+    \eqref{eq:diffusion-second}--\eqref{eq:diffusion-higher}, its generator
+    acts as
+    $$(\mathcal Lf)(x)
+    =\sum_{i=1}^db^i(x)\partial_if(x)
+    +\frac12\sum_{i,j=1}^da^{ij}(x)\partial_{ij}f(x).$$
+\end{propositionbox}
+\begin{proofbox}
+    By Taylor's formula with remainder,
+    $$f(x+\delta)-f(x)
+    =\sum_{i=1}^d\partial_if(x)\delta^i
+    +\frac12\sum_{i,j=1}^d\partial_{ij}f(x)\delta^i\delta^j+R(x,\delta),$$
+    with $R(x,\delta)=O(|\delta|^4)$ uniformly in $x$, because $f$ has
+    bounded derivatives up to order four. The third-order term is a
+    linear combination of the coordinate products
+    $\delta^i\delta^j\delta^k$, and the fourth-order term is a linear
+    combination of the products
+    $\delta^i\delta^j\delta^k\delta^\ell$, together with the remainder.
+    Applying this with $x=X_t$ and $\delta=X_{t+h}-X_t$, taking
+    conditional expectations given $\mathcal F_t$, and using the local
+    moment conditions of orders two, three, and four gives
+    \begin{align*}
+    \EE\bigl(f(X_{t+h})-f(X_t)\mid\mathcal F_t\bigr)
+    &=\left(\sum_{i=1}^db^i(X_t)\partial_if(X_t)\right.\\
+    &\qquad\left.+\frac12\sum_{i,j=1}^da^{ij}(X_t)\partial_{ij}f(X_t)\right)h+o(h).
+    \end{align*}
+    Dividing by $h$ and letting $h\downarrow0$ yields the asserted
+    formula for $\mathcal Lf$.
+\end{proofbox}
+
+For constant coefficients $b$ and $a$, the generator is the
+constant-coefficient elliptic operator
+$b\cdot\nabla+\frac12\sum_{i,j}a^{ij}\partial_{ij}$. Brownian motion is
+the special case $b=0$ and $a=I_d$, for which this reduces to
+$\frac12\Delta$ and the heat kernel is the Gaussian density above.
+
+\section{Stochastic Differential Equations}
+\label{sec:sde-diffusions}
+
+The local moment conditions become especially transparent when the
+process is constructed from Brownian motion. Suppose that
+$A(x)=(a^{ij}(x))_{1\leq i,j\leq d}$ is symmetric and positive definite
+for every $x$. By the spectral theorem, $A(x)$ admits a factor
+\begin{equation}
+    A(x)=\sigma(x)\sigma(x)^{\mathsf T},
+    \qquad \sigma(x)\in\RR^{d\times m},
+    \label{eq:covariance-factor}
+\end{equation}
+with $m\geq d$; one may take $m=d$ and choose $\sigma(x)$ to be the
+symmetric positive-definite square root of $A(x)$. Let $B=(B^1,\ldots,B^m)$
+be a standard $m$-dimensional Brownian motion. On a short interval of
+length $h$, the Euler approximation to the process is
+\begin{equation}
+    Y_{t+h}\approx Y_t+b(Y_t)h+\sigma(Y_t)(B_{t+h}-B_t).
+    \label{eq:euler-sde}
+\end{equation}
+The first perturbation is the drift contribution of order $h$, while the
+second is a Gaussian displacement of size $h^{1/2}$ with covariance
+$$\sigma(Y_t)\EE\bigl((B_{t+h}-B_t)(B_{t+h}-B_t)^{\mathsf T}\bigr)
+  \sigma(Y_t)^{\mathsf T}
+=\sigma(Y_t)\sigma(Y_t)^{\mathsf T}h
+=A(Y_t)h.$$
+
+\begin{definitionbox}[It\^{o} stochastic differential equation]
+    \label{def:ito-sde}
+    The stochastic differential equation associated with
+    \eqref{eq:euler-sde} is
+    \begin{equation}
+        \dd Y_t=b(Y_t)\,\dd t+\sigma(Y_t)\,\dd B_t,
+        \label{eq:ito-sde}
+    \end{equation}
+    understood through its integral form
+    $$Y_t=y+\int_0^tb(Y_s)\,\dd s+\int_0^t\sigma(Y_s)\,\dd B_s,
+    \qquad t\geq0,$$
+    where $y=Y_0$ and the last integral is an It\^{o} stochastic integral.
+\end{definitionbox}
+
+The first integral on the right is an ordinary pathwise Riemann integral
+for continuous $b(Y_s)$. The second cannot in general be defined
+pathwise as a Riemann--Stieltjes integral, because Brownian sample paths
+are nowhere differentiable and have infinite total variation on compact
+time intervals. The It\^{o} integral instead uses adapted approximating
+integrands evaluated at the left endpoints of time partitions; its
+isometry extends the elementary integral to square-integrable adapted
+integrands.
+
+\begin{propositionbox}[SDE coefficients and local moments]
+    \label{prop:sde-local-moments}
+    Suppose that $b$ and $\sigma$ are globally Lipschitz and satisfy a
+    linear growth bound, and let $(Y_t)_{t\geq0}$ be the unique strong
+    solution of \eqref{eq:ito-sde} started at $y$. Then $(Y_t)$ is a
+    diffusion with drift $b$ and covariance rate
+    $a=\sigma\sigma^{\mathsf T}$.
+\end{propositionbox}
+\begin{proofbox}
+    Write the increment over $[t,t+h]$ as
+    $$\delta_h=Y_{t+h}-Y_t
+    =\int_t^{t+h}b(Y_s)\,\dd s+\int_t^{t+h}\sigma(Y_s)\,\dd B_s.$$
+    Conditional on $\mathcal F_t$, the It\^{o} integral has mean zero, so
+    $$\EE(\delta_h\mid\mathcal F_t)
+    =\EE\left(\int_t^{t+h}b(Y_s)\,\dd s\mid\mathcal F_t\right)
+    =b(Y_t)h+o(h),$$
+    where the second equality uses continuity of $Y$ and the Lipschitz
+    bound on $b$.
+
+    For the second moments, write $b_s=b(Y_s)$ and $\sigma_s=\sigma(Y_s)$.
+    Expanding $\delta_h^i\delta_h^j$ gives a product of two drift
+    integrals, two mixed drift--stochastic terms, and a product of two
+    stochastic integrals. The drift--drift term is $O(h^2)$ and the mixed
+    terms are $o(h)$; by the It\^{o} isometry and localization on the
+    small interval, the stochastic--stochastic term has conditional
+    expectation
+    $$\EE\left(\int_t^{t+h}(\sigma_s\sigma_s^{\mathsf T})^{ij}\,\dd s
+    \mid\mathcal F_t\right)
+    =(\sigma(Y_t)\sigma(Y_t)^{\mathsf T})^{ij}h+o(h)
+    =a^{ij}(Y_t)h+o(h).$$
+    This proves \eqref{eq:diffusion-second}.
+
+    Finally, each term in a product of $m\geq3$ increments is a product
+    of $p$ drift integrals, of order $h^p$, and $m-p$ stochastic
+    integrals. The conditional moment of the stochastic factor is of
+    order $h^{(m-p)/2}$; the least favorable case is $p=0$, $m=3$,
+    which is $O(h^{3/2})=o(h)$, and all other terms are of even higher
+    order. Hence \eqref{eq:diffusion-higher} holds. Together with
+    \eqref{eq:covariance-factor}, this proves the claim.
+\end{proofbox}
+
+The three formulas collected from the board are therefore linked as
+follows: the local moment conditions define the generator
+$$(\mathcal Lf)(x)=b(x)\cdot\nabla f(x)
++\frac12\operatorname{tr}\!\bigl(a(x)\nabla^2f(x)\bigr),$$
+the factor $a=\sigma\sigma^{\mathsf T}$ turns the covariance rate into a
+matrix-valued Brownian coefficient, and the stochastic differential
+equation
+$$\dd Y_t=b(Y_t)\,\dd t+\sigma(Y_t)\,\dd B_t$$
+realizes these local moments as a diffusion.
